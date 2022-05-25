@@ -24,7 +24,7 @@ function JSInputVariableTypedInput() {
     setVariable(isBoolean ? e.target.checked : e.target.value);
   }
 
-  function useNextType() {
+  function setNextType() {
     const newType = jsTypes[(jsTypes.findIndex(type => type === typeofVar) + 1) % jsTypes.length];
 
     if (newType === "boolean") {
@@ -48,7 +48,7 @@ function JSInputVariableTypedInput() {
     type: type === "boolean" ? "checkbox" : type === "string" ? "text" : "number",
     onChange: changeVariableFromInput
   }), /*#__PURE__*/React.createElement("button", {
-    onClick: useNextType
+    onClick: setNextType
   }, type));
 }
 
