@@ -23,7 +23,7 @@ function JSInputVariableTypedInput() {
         setVariable(isBoolean ? e.target.checked : e.target.value);
     }
 
-    function useNextType() {
+    function setNextType() {
         const newType = jsTypes[
             (
                 jsTypes.findIndex(
@@ -61,7 +61,7 @@ function JSInputVariableTypedInput() {
                 onChange={changeVariableFromInput}
             />
             <button
-                onClick={useNextType}
+                onClick={setNextType}
             >
                 {type}
             </button>
