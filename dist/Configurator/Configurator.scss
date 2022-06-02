@@ -1,0 +1,15 @@
+textarea {
+    white-space: pre;
+    min-height: 100px;
+    min-width: 250px;
+    tab-size: 4;
+}
+
+section {
+    margin: 12px 0px;
+}
+
+[contenteditable] {
+    border-bottom: 1px dotted black;
+    min-width: 5px;
+}

@@ -1,5 +1,5 @@
 {
-  "name": "js-variable-typed-input",
+  "name": "js-variable-primitives-typed-input",
   "version": "0.1.0",
   "main": "src/index.js",
   "module": "dist/index.js",

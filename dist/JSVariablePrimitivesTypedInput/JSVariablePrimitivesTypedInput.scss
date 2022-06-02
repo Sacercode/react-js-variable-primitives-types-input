@@ -1,0 +1,36 @@
+$height: 24px;
+
+.js-input-typed-var {
+    position: relative;
+
+    display: flex;
+    height: $height;
+    overflow: hidden;
+
+    label.check-mark {
+        position: absolute;
+        top: 50%;
+        left: $height * .5;
+        transform: translateX(-50%) translateY(-50%);
+        pointer-events: none;
+        line-height: $height;
+        color: white;
+    }
+
+    input {
+        margin: 0px;
+        padding: 0px;
+
+        transition: all 0.3s ease-in-out;
+
+        &[type="checkbox"] {
+            height: $height;
+            min-width: $height;
+            border: 2px solid black;
+            appearance: none;
+            &:checked {
+                background-color: black;
+            }
+        }
+    }
+}
