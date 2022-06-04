@@ -1,3 +1,3 @@
 import JSVariablePrimitivesTypedInput from "./JSVariablePrimitivesTypedInput/JSVariablePrimitivesTypedInput";
 
-export { JSVariablePrimitivesTypedInput };
+export default JSVariablePrimitivesTypedInput;

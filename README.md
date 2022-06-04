@@ -1,6 +1,17 @@
-# Getting Started with Create React App
+# JS Variable Primitives Typed Input
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+
+
+## Install
+
+```
+yarn add git+https://editide:CwqcSiNXy1kS9AjUqKvd@gitlab.com/editide/components/js-variable-primitives-typed-input.git
+
+```
+
+
 
 ## Available Scripts
 
