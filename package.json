@@ -1,7 +1,8 @@
 {
   "name": "js-variable-primitives-typed-input",
   "version": "0.1.0",
-  "main": "src/index.js",
+  "source": "src/index.js",
+  "main": "dist/index.js",
   "module": "dist/index.js",
   "private": true,
   "dependencies": {
