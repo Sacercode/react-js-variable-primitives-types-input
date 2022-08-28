@@ -7,6 +7,8 @@ exports.default = void 0;
 
 require("core-js/modules/web.dom-collections.iterator.js");
 
+require("core-js/modules/es.array.includes.js");
+
 require("core-js/modules/es.regexp.to-string.js");
 
 var _react = _interopRequireWildcard(require("react"));
@@ -25,14 +27,15 @@ function JSVariablePrimitivesTypedInput(_ref, ref) {
     keepType = false
   } = _ref;
   const jsTypes = ["string", "number", "boolean"];
-  const jsTypesIncludingEmpty = [...jsTypes, "undefined", "object"];
+  const emptyTypes = ["undefined", "object", "array"];
+  const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes];
   const [variable, setVariable] = (0, _react.useState)(initialVariable);
   const [_type, setType] = (0, _react.useState)(typeof initialVariable);
   const isBoolean = typeof variable === "boolean";
   const isNumber = !isBoolean && !isNaN(Number(variable)) && variable !== "";
   const typeofVar = isNumber ? "number" : isBoolean ? "boolean" : typeof variable //"string"
   ;
-  const isEmptyType = _type === "undefined" || _type === "object";
+  const isEmptyType = emptyTypes.includes(_type);
   (0, _react.useEffect)(() => {
     if (bind) {
       bind(variable);
@@ -53,26 +56,15 @@ function JSVariablePrimitivesTypedInput(_ref, ref) {
   }
 
   function handleNewType(newType) {
-    if (newType === "boolean") {
-      setVariable(!!variable);
-    }
-
-    if (newType === "string") {
-      setVariable("");
-    }
-
-    if (newType === "number") {
-      setVariable(0);
-    }
-
-    if (newType === "undefined") {
-      setVariable(undefined);
-    }
-
-    if (newType === "object") {
-      setVariable(null);
-    }
-
+    const mapping = {
+      "boolean": !!variable,
+      "string": "",
+      "number": 0,
+      "undefined": undefined,
+      "object": null,
+      "array": []
+    };
+    setVariable(mapping[newType]);
     setType(newType);
   }
 
