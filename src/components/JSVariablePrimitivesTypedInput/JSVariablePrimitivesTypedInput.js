@@ -11,7 +11,8 @@ function JSVariablePrimitivesTypedInput(
     ref
 ) {
     const jsTypes = ["string", "number", "boolean"];
-    const jsTypesIncludingEmpty = [...jsTypes, "undefined", "object"];
+    const emptyTypes = ["undefined", "object", "array"]
+    const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes];
 
     const [variable, setVariable] = useState(initialVariable);
     const [type, setType] = useState(typeof initialVariable);
@@ -28,7 +29,7 @@ function JSVariablePrimitivesTypedInput(
             //"string"
     );
 
-    const isEmptyType = (type === "undefined" || type === "object");
+    const isEmptyType = emptyTypes.includes(type);
 
     useEffect(
         () => {
@@ -73,21 +74,17 @@ function JSVariablePrimitivesTypedInput(
     }
 
     function handleNewType(newType) {
-        if(newType === "boolean") {
-            setVariable(!!variable);
+
+        const mapping = {
+            "boolean": !!variable,
+            "string": "",
+            "number": 0,
+            "undefined": undefined,
+            "object": null,
+            "array": []
         }
-        if(newType === "string") {
-            setVariable("");
-        }
-        if(newType === "number") {
-            setVariable(0);
-        }
-        if(newType === "undefined") {
-            setVariable(undefined);
-        }
-        if(newType === "object") {
-            setVariable(null);
-        }
+        
+        setVariable(mapping[newType]);
 
         setType(newType);
     }
@@ -132,6 +129,7 @@ function JSVariablePrimitivesTypedInput(
             {!keepType && (
                 <>
                     {typeInput === "button" && (
+
                         <button
                             className="changeType"
                             onClick={setNextType}
