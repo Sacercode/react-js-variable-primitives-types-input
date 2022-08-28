@@ -52,7 +52,7 @@ function JSVariablePrimitivesTypedInput(_ref, ref) {
   }));
 
   function changeVariableFromInput(e) {
-    setVariable(isBoolean ? e.target.checked : isNumber ? Number(e.target.value) : e.target.value);
+    setVariable(isBoolean ? e.target.checked : isNumber ? Number(e.target.value).valueOf() : e.target.value);
   }
 
   function handleNewType(newType) {

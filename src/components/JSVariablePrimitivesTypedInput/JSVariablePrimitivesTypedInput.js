@@ -67,7 +67,7 @@ function JSVariablePrimitivesTypedInput(
             isBoolean ?
                 e.target.checked
             : isNumber ?
-                Number(e.target.value)
+                Number(e.target.value).valueOf()
             :
                 e.target.value
         );
