@@ -16,8 +16,8 @@ function Configurator() {
     const componentRef = useRef(null);
 
     const code = "<JSVariablePrimitivesTypedInput\n"
-        + (externalVariable ? "\tinitialVariable={" + stateName + "}\n" : "")
-        + (bidirectionnalBind ? "\tbind={" + setterName + "}\n" : "")
+        + (externalVariable ? "\tstate={" + stateName + "}\n" : "")
+        + (bidirectionnalBind ? "\tsetState={" + setterName + "}\n" : "")
         + (keepType ? "\tkeepType={true}\n" : "")
         + (!keepType ? "\ttypeInput=" + inputType + "\n" : "")
     +"/>";
@@ -139,8 +139,8 @@ function Configurator() {
                     The component
                 </h2>
                 <JSVariablePrimitivesTypedInput
-                    initialVariable={externalVariable && variable}
-                    bind={bidirectionnalBind && setVariable}
+                    state={externalVariable && variable}
+                    setState={bidirectionnalBind && setVariable}
                     typeInput={inputType}
                     keepType={keepType}
                     ref={componentRef}

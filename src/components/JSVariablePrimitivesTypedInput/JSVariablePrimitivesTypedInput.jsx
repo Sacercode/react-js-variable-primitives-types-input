@@ -4,9 +4,11 @@ import "./JSVariablePrimitivesTypedInput.scss";
 function JSVariablePrimitivesTypedInput(
     {
         initialVariable,
-        bind,
+        onVariableChange,
+        value,
+        setValue,
         typeInput = "select",
-        keepType = false
+        changeType = false
     },
     ref
 ) {
@@ -14,8 +16,11 @@ function JSVariablePrimitivesTypedInput(
     const emptyTypes = ["undefined", "object", "array"]
     const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes];
 
-    const [variable, setVariable] = useState(initialVariable);
+    const [localVariable, setLocalVariable] = useState(initialVariable);
     const [type, setType] = useState(typeof initialVariable);
+
+    const variable = value || localVariable;
+    const setVariable = setValue || setLocalVariable;
 
     const isBoolean = typeof variable === "boolean";
     const isNumber = !isBoolean && !isNaN(Number(variable)) && variable !== "";
@@ -33,18 +38,12 @@ function JSVariablePrimitivesTypedInput(
 
     useEffect(
         () => {
-            if(bind) {
-                bind(variable);
+            setType(typeof variable);
+            if(onVariableChange) {
+                onVariableChange(variable);
             }
-        }, [variable, bind]
+        }, [variable, onVariableChange]
     );
-
-    useEffect(
-        () => {
-            setVariable(initialVariable);
-            setType(typeof initialVariable);
-        }, [initialVariable]
-    )
 
     useImperativeHandle(
         ref,
@@ -126,7 +125,7 @@ function JSVariablePrimitivesTypedInput(
             { (!isEmptyType && (isBoolean && variable)) && (
                 <label className="check-mark">✓</label>
             )}
-            {!keepType && (
+            {changeType && (
                 <>
                     {typeInput === "button" && (
 
