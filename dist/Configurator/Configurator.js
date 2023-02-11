@@ -12,7 +12,7 @@ function Configurator() {
   const setterName = "set" + (stateName[0] && stateName[0].toUpperCase()) + stateName.slice(1);
   const [, forceUpdate] = useReducer(x => x + 1, 0);
   const componentRef = useRef(null);
-  const code = "<JSVariablePrimitivesTypedInput\n" + (externalVariable ? "\tinitialVariable={" + stateName + "}\n" : "") + (bidirectionnalBind ? "\tbind={" + setterName + "}\n" : "") + (keepType ? "\tkeepType={true}\n" : "") + (!keepType ? "\ttypeInput=" + inputType + "\n" : "") + "/>";
+  const code = "<JSVariablePrimitivesTypedInput\n" + (externalVariable ? "\tstate={" + stateName + "}\n" : "") + (bidirectionnalBind ? "\tsetState={" + setterName + "}\n" : "") + (keepType ? "\tkeepType={true}\n" : "") + (!keepType ? "\ttypeInput=" + inputType + "\n" : "") + "/>";
 
   function switchInputType() {
     setInputType(inputType === "button" ? "select" : "button");
@@ -49,8 +49,8 @@ function Configurator() {
     value: code,
     readOnly: true
   })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "The component"), /*#__PURE__*/React.createElement(JSVariablePrimitivesTypedInput, {
-    initialVariable: externalVariable && variable,
-    bind: bidirectionnalBind && setVariable,
+    state: externalVariable && variable,
+    setState: bidirectionnalBind && setVariable,
     typeInput: inputType,
     keepType: keepType,
     ref: componentRef

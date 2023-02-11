@@ -3,29 +3,31 @@ import "./JSVariablePrimitivesTypedInput.scss";
 
 function JSVariablePrimitivesTypedInput({
   initialVariable,
-  bind,
+  onVariableChange,
+  value,
+  setValue,
   typeInput = "select",
-  keepType = false
+  changeType = false
 }, ref) {
   const jsTypes = ["string", "number", "boolean"];
   const emptyTypes = ["undefined", "object", "array"];
   const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes];
-  const [variable, setVariable] = useState(initialVariable);
+  const [localVariable, setLocalVariable] = useState(initialVariable);
   const [type, setType] = useState(typeof initialVariable);
+  const variable = value || localVariable;
+  const setVariable = setValue || setLocalVariable;
   const isBoolean = typeof variable === "boolean";
   const isNumber = !isBoolean && !isNaN(Number(variable)) && variable !== "";
   const typeofVar = isNumber ? "number" : isBoolean ? "boolean" : typeof variable //"string"
   ;
   const isEmptyType = emptyTypes.includes(type);
   useEffect(() => {
-    if (bind) {
-      bind(variable);
+    setType(typeof variable);
+
+    if (onVariableChange) {
+      onVariableChange(variable);
     }
-  }, [variable, bind]);
-  useEffect(() => {
-    setVariable(initialVariable);
-    setType(typeof initialVariable);
-  }, [initialVariable]);
+  }, [variable, onVariableChange]);
   useImperativeHandle(ref, () => ({
     value: () => variable,
     type: () => type,
@@ -68,7 +70,7 @@ function JSVariablePrimitivesTypedInput({
     onChange: changeVariableFromInput
   }), !isEmptyType && isBoolean && variable && /*#__PURE__*/React.createElement("label", {
     className: "check-mark"
-  }, "\u2713"), !keepType && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
+  }, "\u2713"), changeType && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
     className: "changeType",
     onClick: setNextType
   }, type), typeInput === "select" && /*#__PURE__*/React.createElement("select", {
