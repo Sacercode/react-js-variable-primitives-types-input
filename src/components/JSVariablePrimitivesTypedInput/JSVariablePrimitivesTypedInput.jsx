@@ -13,7 +13,7 @@ function JSVariablePrimitivesTypedInput(
     ref
 ) {
     const jsTypes = ["string", "number", "boolean"];
-    const emptyTypes = ["undefined", "object", "array"]
+    const emptyTypes = ["undefined", "null", "object", "array"]
     const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes];
 
     const [localVariable, setLocalVariable] = useState(initialVariable);
@@ -79,7 +79,8 @@ function JSVariablePrimitivesTypedInput(
             "string": "",
             "number": 0,
             "undefined": undefined,
-            "object": null,
+            "null": null,
+            "object": {},
             "array": []
         }
         
