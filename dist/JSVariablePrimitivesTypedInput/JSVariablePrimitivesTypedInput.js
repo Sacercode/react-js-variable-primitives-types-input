@@ -27,7 +27,7 @@ function JSVariablePrimitivesTypedInput({
     if (onVariableChange) {
       onVariableChange(variable);
     }
-  }, [variable, onVariableChange]);
+  }, [variable, onVariableChange, setType]);
   useImperativeHandle(ref, () => ({
     value: () => variable,
     type: () => type,
