@@ -72,6 +72,9 @@ function JSVariablePrimitivesTypedInput({
     type: type === "boolean" ? "checkbox" : type === "string" ? "text" : "number",
     onChange: changeVariableFromInput,
     onBlur: () => {
+      console.log("onEdit : ", onEdit);
+      console.log("value : ", variable);
+
       if (onEdit) {
         onEdit(variable);
       }
