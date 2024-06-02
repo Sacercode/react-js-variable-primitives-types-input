@@ -32,27 +32,20 @@ function Configurator() {
     checked: bidirectionnalBind,
     onChange: e => setBidirectionnalBind(e.target.checked)
   }))), /*#__PURE__*/React.createElement("h2", null, "Code"), externalVariable && /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "External state"), /*#__PURE__*/React.createElement("p", null, "Dotted fields are editable :)"), /*#__PURE__*/React.createElement("code", null, "const [", /*#__PURE__*/React.createElement("code", {
-    contentEditable: true,
     onBlur: e => {
       setStateName(e.target.innerText);
-    }
-  }, stateName), ", ", setterName, "] = useState(", componentRef.current && /*#__PURE__*/React.createElement("code", {
-    contentEditable: true,
-    onBlur: e => {
-      const newValue = e.target.innerText; // eslint-disable-next-line no-eval
-
-      console.log("newValue : %o", eval(newValue)); // eslint-disable-next-line no-eval
-
-      setVariable(eval(newValue));
-    }
-  }, typeof variable === "string" ? `"${variable}"` : "" + variable), ");")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "Component"), /*#__PURE__*/React.createElement("textarea", {
+    },
+    contentEditable: true
+  }, stateName), ", ", setterName, "] = useState(", typeof variable === "string" ? `"${variable}"` : "" + variable, ");")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "Component"), /*#__PURE__*/React.createElement("textarea", {
     value: code,
     readOnly: true
-  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "The component"), /*#__PURE__*/React.createElement(JSVariablePrimitivesTypedInput, {
-    state: externalVariable && variable,
-    setState: bidirectionnalBind && setVariable,
+  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "The component"), /*#__PURE__*/React.createElement(JSVariablePrimitivesTypedInput // initialVariable={}
+  , {
+    onVariableChange: setVariable,
+    value: externalVariable && variable,
+    setValue: bidirectionnalBind && setVariable,
     typeInput: inputType,
-    keepType: keepType,
+    changeType: !keepType,
     ref: componentRef
   })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "API"), /*#__PURE__*/React.createElement("p", null, "You can read the component value, type, and the value code using ref on the component"), /*#__PURE__*/React.createElement("p", null, "If you didn't check bidirectionnal bind, info may be outdaded, if so click the Refresh button."), /*#__PURE__*/React.createElement("button", {
     onClick: forceUpdate
