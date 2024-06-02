@@ -75,7 +75,6 @@ function JSVariablePrimitivesTypedInput(
                 e.target.value
         );
 
-        onEdit(newValue);
         setVariable(newValue);
     }
 
@@ -128,6 +127,13 @@ function JSVariablePrimitivesTypedInput(
                             "number"
                     }
                     onChange={changeVariableFromInput}
+                    onBlur={
+                        () => {
+                            if(onEdit) {
+                                onEdit(variable);
+                            }
+                        }
+                    }
                 />
             )}
             { (!isEmptyType && (isBoolean && variable)) && (

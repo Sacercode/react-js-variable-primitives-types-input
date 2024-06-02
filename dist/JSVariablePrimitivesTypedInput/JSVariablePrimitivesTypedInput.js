@@ -37,7 +37,6 @@ function JSVariablePrimitivesTypedInput({
 
   function changeVariableFromInput(e) {
     const newValue = isBoolean ? e.target.checked : isNumber ? Number(e.target.value).valueOf() : e.target.value;
-    onEdit(newValue);
     setVariable(newValue);
   }
 
@@ -71,7 +70,12 @@ function JSVariablePrimitivesTypedInput({
     value: variable,
     checked: isBoolean && variable,
     type: type === "boolean" ? "checkbox" : type === "string" ? "text" : "number",
-    onChange: changeVariableFromInput
+    onChange: changeVariableFromInput,
+    onBlur: () => {
+      if (onEdit) {
+        onEdit(variable);
+      }
+    }
   }), !isEmptyType && isBoolean && variable && /*#__PURE__*/React.createElement("label", {
     className: "check-mark"
   }, "\u2713"), changeType && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
