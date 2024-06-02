@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useState, forwardRef } from "react";
+import React, { useEffect, useImperativeHandle, useState, forwardRef, useMemo } from "react";
 import "./JSVariablePrimitivesTypedInput.scss";
 
 function JSVariablePrimitivesTypedInput(
@@ -7,6 +7,7 @@ function JSVariablePrimitivesTypedInput(
         onVariableChange,
         value,
         setValue,
+        onEdit,
         typeInput = "select",
         changeType = false
     },
@@ -34,7 +35,10 @@ function JSVariablePrimitivesTypedInput(
             //"string"
     );
 
-    const isEmptyType = emptyTypes.includes(type);
+    const isEmptyType = useMemo(
+        () => emptyTypes.includes(type),
+        [type]
+    );
 
     useEffect(
         () => {
@@ -62,7 +66,7 @@ function JSVariablePrimitivesTypedInput(
     )
 
     function changeVariableFromInput(e) {
-        setVariable(
+        const newValue = (
             isBoolean ?
                 e.target.checked
             : isNumber ?
@@ -70,6 +74,9 @@ function JSVariablePrimitivesTypedInput(
             :
                 e.target.value
         );
+
+        onEdit(newValue);
+        setVariable(newValue);
     }
 
     function handleNewType(newType) {

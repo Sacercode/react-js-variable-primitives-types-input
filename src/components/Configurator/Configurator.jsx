@@ -91,36 +91,21 @@ function Configurator() {
                     <code>
                         const [
                         <code
-                            contentEditable
                             onBlur={
                                 (e) => {
                                     setStateName(e.target.innerText);
                                 }
                             }
+                            contentEditable
                         >
                             {stateName}
                         </code>
-                        , {setterName}] = useState(
-                        {componentRef.current && (
-                            <code
-                                contentEditable
-                                onBlur={
-                                    (e) => {
-                                        const newValue = e.target.innerText;
-                                        // eslint-disable-next-line no-eval
-                                        console.log("newValue : %o", eval(newValue));
-                                        // eslint-disable-next-line no-eval
-                                        setVariable(eval(newValue));
-                                    }
-                                }
-                            >
-                                {typeof variable === "string" ?
-                                    `"${variable}"`
-                                :
-                                    "" + variable
-                                }
-                            </code>
-                        )}
+                        , {setterName}] = useState({
+                            typeof variable === "string" ?
+                                `"${variable}"`
+                            :
+                                "" + variable
+                            }
                         );
                     </code>
                 </section>
@@ -139,10 +124,12 @@ function Configurator() {
                     The component
                 </h2>
                 <JSVariablePrimitivesTypedInput
-                    state={externalVariable && variable}
-                    setState={bidirectionnalBind && setVariable}
+                    // initialVariable={}
+                    onVariableChange={setVariable}
+                    value={externalVariable && variable}
+                    setValue={bidirectionnalBind && setVariable}
                     typeInput={inputType}
-                    keepType={keepType}
+                    changeType={!keepType}
                     ref={componentRef}
                 />
             </section>
