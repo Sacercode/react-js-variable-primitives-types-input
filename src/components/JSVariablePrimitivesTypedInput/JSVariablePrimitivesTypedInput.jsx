@@ -128,11 +128,9 @@ function JSVariablePrimitivesTypedInput(
                     }
                     onChange={changeVariableFromInput}
                     onBlur={
-                        () => {
-                            console.log("onEdit : ", onEdit);
-                            console.log("value : ", variable);
+                        (key) => {
                             if(onEdit) {
-                                onEdit(variable);
+                                onEdit(key, variable);
                             }
                         }
                     }
