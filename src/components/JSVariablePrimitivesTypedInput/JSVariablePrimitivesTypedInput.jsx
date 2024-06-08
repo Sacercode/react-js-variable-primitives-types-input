@@ -14,7 +14,7 @@ function JSVariablePrimitivesTypedInput(
     ref
 ) {
     const jsTypes = ["string", "number", "boolean"];
-    const emptyTypes = ["undefined", "null", "object", "array"]
+    const emptyTypes = ["undefined", "object", "array"]
     const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes];
 
     const [localVariable, setLocalVariable] = useState(initialVariable);
@@ -42,7 +42,9 @@ function JSVariablePrimitivesTypedInput(
 
     useEffect(
         () => {
-            setType(typeof variable);
+            console.log('var : ', variable);
+            console.log("typeof variable : ", typeof variable);
+            setType(Array.isArray(variable) ? "array" : typeof variable);
             if(onVariableChange) {
                 onVariableChange(variable);
             }
@@ -85,8 +87,7 @@ function JSVariablePrimitivesTypedInput(
             "string": "",
             "number": 0,
             "undefined": undefined,
-            "null": null,
-            "object": {},
+            "object": null,
             "array": []
         }
         
