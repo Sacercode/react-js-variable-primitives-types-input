@@ -1,36 +1,74 @@
 import React, { useEffect, useImperativeHandle, useState, forwardRef, useMemo } from "react";
-import "./JSVariablePrimitivesTypedInput.scss";
+import "./JSVariablePrimitivesTypedInput.scss"; // # JavaScript variable primitives typed input
+// Main JavaScript variables types manager.
+// By default, creating a named variable ends up in `undefined` value.
+// ```js
+//     let value; // Will be `undefined`
+// ```
+//
+// If we assign it as below, this will results in one of the 6 javascript's primitives types : 
+// ```js
+//     let undefined; // typeof value === "undefined"
+//     let boolean = true; // typeof value === "boolean"
+//     let string = ""; // And so on ...
+//     let number = 0; 
+//     let array = [];
+//     let object = null; // typeof null === "object"
+// ```
+// Note : 
+// - It won't display arrays or objects, this task will be [ObjectManager]()'s responsability.
+// - It only handles creation of empty arrays []
+// - And empty objects, therefore : null ;)
 
 function JSVariablePrimitivesTypedInput({
+  // [Data](#data)
+  initialVariableName,
+  varName,
+  setVarName,
   initialVariable,
-  onVariableChange,
   value,
   setValue,
-  onEdit,
+  // [Config](#Config)
+  displayVariableName = false,
   typeInput = "select",
-  changeType = false
+  changeType = false,
+  // [Events](#Events)
+  onVariableNameChange,
+  onVariableChange,
+  onEdit,
+  onCreate
 }, ref) {
+  // ## Data
   const jsTypes = ["string", "number", "boolean"];
   const emptyTypes = ["undefined", "object", "array"];
-  const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes];
+  const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes]; // If no value and setValue given, then it work's standalone
+
+  const [localVariableName, setLocalVariableName] = useState(initialVariableName);
   const [localVariable, setLocalVariable] = useState(initialVariable);
-  const [type, setType] = useState(typeof initialVariable);
+  const variableName = varName || localVariableName;
+  const setVariableName = setVarName || setLocalVariableName;
   const variable = value || localVariable;
   const setVariable = setValue || setLocalVariable;
+  displayVariableName = displayVariableName || variable;
+  const [type, setType] = useState(typeof initialVariable); // Conditions 
+
   const isBoolean = typeof variable === "boolean";
   const isNumber = !isBoolean && !isNaN(Number(variable)) && variable !== "";
   const typeofVar = isNumber ? "number" : isBoolean ? "boolean" : typeof variable //"string"
   ;
-  const isEmptyType = useMemo(() => emptyTypes.includes(type), [type]);
-  useEffect(() => {
-    console.log('var : ', variable);
-    console.log("typeof variable : ", typeof variable);
-    setType(Array.isArray(variable) ? "array" : typeof variable);
+  const isEmptyType = useMemo(() => emptyTypes.includes(type), [type]); // Change type based on a user interaction or when the variable change
 
-    if (onVariableChange) {
-      onVariableChange(variable);
+  useEffect(() => {
+    if (variable !== undefined) {
+      console.log("new variable : ", variable);
+      setType(Array.isArray(variable) ? "array" : typeof variable);
+
+      if (onVariableChange) {
+        onVariableChange(variable);
+      }
     }
-  }, [variable, onVariableChange, setType]);
+  }, [variable, onVariableChange, setType]); // Allow upper parents to get data or functions through "ref"
+
   useImperativeHandle(ref, () => ({
     value: () => variable,
     type: () => type,
@@ -38,7 +76,12 @@ function JSVariablePrimitivesTypedInput({
   }));
 
   function changeVariableFromInput(e) {
-    const newValue = isBoolean ? e.target.checked : isNumber ? Number(e.target.value).valueOf() : e.target.value;
+    console.log("");
+    console.log("e : ", Object.keys(e.target));
+    console.log("type : %o ", type);
+    console.log("e.target.value : %o", e.target.value);
+    const newValue = type === "boolean" ? e.target.checked : type === "number" ? parseFloat(e.target.value) : e.target.value;
+    console.log("newValue : %o ", newValue);
     setVariable(newValue);
   }
 
@@ -51,6 +94,10 @@ function JSVariablePrimitivesTypedInput({
       "object": null,
       "array": []
     };
+    console.log("handle new type : ");
+    console.log("mapping : %o", mapping);
+    console.log(" - type : %o", newType);
+    console.log(" - newVariable : %o", mapping[newType]);
     setVariable(mapping[newType]);
     setType(newType);
   }
@@ -67,17 +114,29 @@ function JSVariablePrimitivesTypedInput({
 
   return /*#__PURE__*/React.createElement("div", {
     className: "js-input-typed-var"
-  }, !isEmptyType && /*#__PURE__*/React.createElement("input", {
+  }, displayVariableName && /*#__PURE__*/React.createElement("input", {
+    placeholder: "key",
+    value: variableName,
+    onChange: e => {
+      const newVariableName = e.target.value;
+      setVariableName(newVariableName);
+
+      if (onVariableNameChange) {
+        onVariableNameChange(newVariableName);
+      }
+    }
+  }), !isEmptyType && /*#__PURE__*/React.createElement("input", {
     value: variable,
-    checked: isBoolean && variable,
+    checked: type === "boolean" && variable,
     type: type === "boolean" ? "checkbox" : type === "string" ? "text" : "number",
+    placeholder: "value",
     onChange: changeVariableFromInput,
     onBlur: () => {
       if (onEdit) {
         onEdit(variable);
       }
     }
-  }), !isEmptyType && isBoolean && variable && /*#__PURE__*/React.createElement("label", {
+  }), !isEmptyType && type === "boolean" && variable && /*#__PURE__*/React.createElement("label", {
     className: "check-mark"
   }, "\u2713"), changeType && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
     className: "changeType",
@@ -88,7 +147,9 @@ function JSVariablePrimitivesTypedInput({
   }, jsTypesIncludingEmpty.map(jsType => /*#__PURE__*/React.createElement("option", {
     value: jsType,
     key: jsType
-  }, jsType)))));
+  }, jsType)))), onCreate && /*#__PURE__*/React.createElement("button", {
+    onClick: () => onCreate(variableName, variable)
+  }, "\u2795"));
 }
 
 export default /*#__PURE__*/forwardRef(JSVariablePrimitivesTypedInput);

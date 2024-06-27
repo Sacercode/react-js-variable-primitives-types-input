@@ -4,6 +4,9 @@ import "./Configurator.scss";
 
 function Configurator() {
     const [variable, setVariable] = useState("test");
+    const [variableName, setVariableName] = useState();
+    const [displayVariableName, setDisplayVariableName] = useState(false);
+    const [onCreate, setOnCreate] = useState(false);
     const [inputType, setInputType] = useState("select");
     const [stateName, setStateName] = useState("state");
     const [keepType, setKeepType] = useState(false);
@@ -16,6 +19,9 @@ function Configurator() {
     const componentRef = useRef(null);
 
     const code = "<JSVariablePrimitivesTypedInput\n"
+        // + (variableName ? "\tvarName={" + varName + "}\n" : "")
+        + (variable ? "\tvalue={" + variable + "}\n" : "")
+        // + (setVariable ? "\tsetValue={" + setVariable + "}\n" : "")
         + (externalVariable ? "\tstate={" + stateName + "}\n" : "")
         + (bidirectionnalBind ? "\tsetState={" + setterName + "}\n" : "")
         + (keepType ? "\tkeepType={true}\n" : "")
@@ -79,6 +85,35 @@ function Configurator() {
                 </>
             )}
 
+            <section>
+                <label>Display variable name</label>
+                <input
+                    type="checkbox"
+                    checked={displayVariableName}
+                    onChange={
+                        (e) => setDisplayVariableName(e.target.checked)
+                    }
+                />
+            </section>
+
+            {displayVariableName && (
+                <section>
+                    <label>Variable name </label>
+                    <input type="text" value={variableName} onChange={e => setVariableName(e.target.value)}/>
+                </section>
+            )}
+
+            
+            <section>
+                <label>Creation mode</label>
+                <input
+                    type="checkbox"
+                    checked={onCreate}
+                    onChange={
+                        (e) => setOnCreate(e.target.checked)
+                    }
+                />
+            </section>
             
             <h2>Code</h2>
 
@@ -96,7 +131,7 @@ function Configurator() {
                                     setStateName(e.target.innerText);
                                 }
                             }
-                            contentEditable
+                            contentEditable={true}
                         >
                             {stateName}
                         </code>
@@ -125,6 +160,18 @@ function Configurator() {
                 </h2>
                 <JSVariablePrimitivesTypedInput
                     // initialVariable={}
+                    onCreate={
+                        onCreate ?
+                            (variable, value) => {
+                                console.log("variable : ", variable);
+                                console.log("value : ", value);
+                            }
+                        :
+                            false
+                    }
+                    varName={variableName}
+                    setVarName={setVariableName}
+                    displayVariableName={displayVariableName}
                     onVariableChange={setVariable}
                     value={externalVariable && variable}
                     setValue={bidirectionnalBind && setVariable}

@@ -4,6 +4,9 @@ import "./Configurator.scss";
 
 function Configurator() {
   const [variable, setVariable] = useState("test");
+  const [variableName, setVariableName] = useState();
+  const [displayVariableName, setDisplayVariableName] = useState(false);
+  const [onCreate, setOnCreate] = useState(false);
   const [inputType, setInputType] = useState("select");
   const [stateName, setStateName] = useState("state");
   const [keepType, setKeepType] = useState(false);
@@ -12,7 +15,9 @@ function Configurator() {
   const setterName = "set" + (stateName[0] && stateName[0].toUpperCase()) + stateName.slice(1);
   const [, forceUpdate] = useReducer(x => x + 1, 0);
   const componentRef = useRef(null);
-  const code = "<JSVariablePrimitivesTypedInput\n" + (externalVariable ? "\tstate={" + stateName + "}\n" : "") + (bidirectionnalBind ? "\tsetState={" + setterName + "}\n" : "") + (keepType ? "\tkeepType={true}\n" : "") + (!keepType ? "\ttypeInput=" + inputType + "\n" : "") + "/>";
+  const code = "<JSVariablePrimitivesTypedInput\n" // + (variableName ? "\tvarName={" + varName + "}\n" : "")
+  + (variable ? "\tvalue={" + variable + "}\n" : "") // + (setVariable ? "\tsetValue={" + setVariable + "}\n" : "")
+  + (externalVariable ? "\tstate={" + stateName + "}\n" : "") + (bidirectionnalBind ? "\tsetState={" + setterName + "}\n" : "") + (keepType ? "\tkeepType={true}\n" : "") + (!keepType ? "\ttypeInput=" + inputType + "\n" : "") + "/>";
 
   function switchInputType() {
     setInputType(inputType === "button" ? "select" : "button");
@@ -31,7 +36,19 @@ function Configurator() {
     type: "checkbox",
     checked: bidirectionnalBind,
     onChange: e => setBidirectionnalBind(e.target.checked)
-  }))), /*#__PURE__*/React.createElement("h2", null, "Code"), externalVariable && /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "External state"), /*#__PURE__*/React.createElement("p", null, "Dotted fields are editable :)"), /*#__PURE__*/React.createElement("code", null, "const [", /*#__PURE__*/React.createElement("code", {
+  }))), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Display variable name"), /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: displayVariableName,
+    onChange: e => setDisplayVariableName(e.target.checked)
+  })), displayVariableName && /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Variable name "), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: variableName,
+    onChange: e => setVariableName(e.target.value)
+  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Creation mode"), /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: onCreate,
+    onChange: e => setOnCreate(e.target.checked)
+  })), /*#__PURE__*/React.createElement("h2", null, "Code"), externalVariable && /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "External state"), /*#__PURE__*/React.createElement("p", null, "Dotted fields are editable :)"), /*#__PURE__*/React.createElement("code", null, "const [", /*#__PURE__*/React.createElement("code", {
     onBlur: e => {
       setStateName(e.target.innerText);
     },
@@ -41,6 +58,13 @@ function Configurator() {
     readOnly: true
   })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "The component"), /*#__PURE__*/React.createElement(JSVariablePrimitivesTypedInput // initialVariable={}
   , {
+    onCreate: onCreate ? (variable, value) => {
+      console.log("variable : ", variable);
+      console.log("value : ", value);
+    } : false,
+    varName: variableName,
+    setVarName: setVariableName,
+    displayVariableName: displayVariableName,
     onVariableChange: setVariable,
     value: externalVariable && variable,
     setValue: bidirectionnalBind && setVariable,
