@@ -19,13 +19,18 @@ function Configurator() {
     const componentRef = useRef(null);
 
     const code = "<JSVariablePrimitivesTypedInput\n"
-        // + (variableName ? "\tvarName={" + varName + "}\n" : "")
-        + (variable ? "\tvalue={" + variable + "}\n" : "")
-        // + (setVariable ? "\tsetValue={" + setVariable + "}\n" : "")
-        + (externalVariable ? "\tstate={" + stateName + "}\n" : "")
-        + (bidirectionnalBind ? "\tsetState={" + setterName + "}\n" : "")
+        + (displayVariableName ? "\tdisplayVariableName={true}\n" : "")
+        + (variableName ? "\tvarName=\"" + variableName + "\"\n" : "")
+        + (externalVariable ? "\tvalue={" + stateName + "}\n" : "")
+        + (bidirectionnalBind ? "\tsetValue={" + setterName + "}\n" : "")
         + (keepType ? "\tkeepType={true}\n" : "")
         + (!keepType ? "\ttypeInput=" + inputType + "\n" : "")
+        + (onCreate ? `\tonCreate= {
+        (variable, value) => {
+            console.log("variable : ", variable);
+            console.log("value : ", value);
+        }
+    }` : "")
     +"/>";
 
     function switchInputType() {

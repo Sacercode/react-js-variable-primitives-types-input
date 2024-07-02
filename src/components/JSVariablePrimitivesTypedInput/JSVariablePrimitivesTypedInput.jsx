@@ -59,7 +59,7 @@ function JSVariablePrimitivesTypedInput(
     const setVariableName = setVarName || setLocalVariableName;
     const variable = value || localVariable;
     const setVariable = setValue || setLocalVariable;
-    displayVariableName = displayVariableName || variable;
+    displayVariableName = displayVariableName || variableName;
 
     const [type, setType] = useState(typeof initialVariable);
     
@@ -85,7 +85,6 @@ function JSVariablePrimitivesTypedInput(
     useEffect(
         () => {
             if(variable !== undefined) {
-                console.log("new variable : ", variable);
                 setType(Array.isArray(variable) ? "array" : typeof variable);
                 if(onVariableChange) {
                     onVariableChange(variable);
@@ -112,11 +111,8 @@ function JSVariablePrimitivesTypedInput(
         })
     )
 
+    // Manage the variable change depending on user inputs
     function changeVariableFromInput(e) {
-        console.log("");
-        console.log("e : ", Object.keys(e.target));
-        console.log("type : %o ", type);
-        console.log("e.target.value : %o", e.target.value);
         const newValue = (
             type === "boolean" ?
                 e.target.checked
@@ -127,10 +123,11 @@ function JSVariablePrimitivesTypedInput(
                     e.target.value
         );
         
-        console.log("newValue : %o ", newValue);
         setVariable(newValue);
     }
 
+    // Set variable to a default value when user decides
+    // to change the type from the dedicated input
     function handleNewType(newType) {
         const mapping = {
             "boolean": !!variable,
@@ -141,15 +138,12 @@ function JSVariablePrimitivesTypedInput(
             "array": []
         }
         
-        console.log("handle new type : ");
-        console.log("mapping : %o", mapping);
-        console.log(" - type : %o", newType);
-        console.log(" - newVariable : %o", mapping[newType]);
         setVariable(mapping[newType]);
 
         setType(newType);
     }
 
+    // Change for the next type in the jsTypes array list.
     function setNextType() {
         const newType = jsTypes[
             (
@@ -161,12 +155,13 @@ function JSVariablePrimitivesTypedInput(
         handleNewType(newType);
     }
 
-    function onSelectChange(e) {
+    // Self explanatory function names :) 
+    function onTypeSelectChange(e) {
         const value = e.target.value;
-
         handleNewType(value);
     }
 
+    // Below is the component display structure 
     return (
         <div className="js-input-typed-var">
             { displayVariableName && (
@@ -224,7 +219,7 @@ function JSVariablePrimitivesTypedInput(
                     {typeInput === "select" && (
                         <select
                             value={type}
-                            onChange={onSelectChange}
+                            onChange={onTypeSelectChange}
                         >
                             {jsTypesIncludingEmpty.map(
                                 (jsType) => (
