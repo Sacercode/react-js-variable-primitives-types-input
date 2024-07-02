@@ -38,6 +38,11 @@ function JSVariablePrimitivesTypedInput(
         typeInput = "select",
         changeType = false,
 
+        minKey,
+        maxKey,
+        minValue,
+        maxValue,
+
         // [Events](#Events)
         onVariableNameChange,
         onVariableChange,
@@ -166,6 +171,8 @@ function JSVariablePrimitivesTypedInput(
         <div className="js-input-typed-var">
             { displayVariableName && (
                 <input
+                    min={minKey}
+                    max={maxKey}
                     placeholder="key"
                     value={variableName}
                     onChange={
@@ -191,6 +198,8 @@ function JSVariablePrimitivesTypedInput(
                         :
                             "number"
                     }
+                    min={type == "number" && minValue}
+                    max={type == "number" && maxValue}
                     placeholder="value"
                     onChange={changeVariableFromInput}
                     onBlur={

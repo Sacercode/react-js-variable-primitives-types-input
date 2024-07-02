@@ -32,6 +32,10 @@ function JSVariablePrimitivesTypedInput({
   displayVariableName = false,
   typeInput = "select",
   changeType = false,
+  minKey,
+  maxKey,
+  minValue,
+  maxValue,
   // [Events](#Events)
   onVariableNameChange,
   onVariableChange,
@@ -110,6 +114,8 @@ function JSVariablePrimitivesTypedInput({
   return /*#__PURE__*/React.createElement("div", {
     className: "js-input-typed-var"
   }, displayVariableName && /*#__PURE__*/React.createElement("input", {
+    min: minKey,
+    max: maxKey,
     placeholder: "key",
     value: variableName,
     onChange: e => {
@@ -124,6 +130,8 @@ function JSVariablePrimitivesTypedInput({
     value: variable,
     checked: type === "boolean" && variable,
     type: type === "boolean" ? "checkbox" : type === "string" ? "text" : "number",
+    min: type == "number" && minValue,
+    max: type == "number" && maxValue,
     placeholder: "value",
     onChange: changeVariableFromInput,
     onBlur: () => {
