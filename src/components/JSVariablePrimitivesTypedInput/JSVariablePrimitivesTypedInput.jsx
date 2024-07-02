@@ -38,6 +38,7 @@ function JSVariablePrimitivesTypedInput(
         typeInput = "select",
         changeType = false,
 
+        keyType,
         minKey,
         maxKey,
         minValue,
@@ -173,6 +174,7 @@ function JSVariablePrimitivesTypedInput(
                 <input
                     min={minKey}
                     max={maxKey}
+                    type={keyType}
                     placeholder="key"
                     value={variableName}
                     onChange={

@@ -32,6 +32,7 @@ function JSVariablePrimitivesTypedInput({
   displayVariableName = false,
   typeInput = "select",
   changeType = false,
+  keyType,
   minKey,
   maxKey,
   minValue,
@@ -116,6 +117,7 @@ function JSVariablePrimitivesTypedInput({
   }, displayVariableName && /*#__PURE__*/React.createElement("input", {
     min: minKey,
     max: maxKey,
+    type: keyType,
     placeholder: "key",
     value: variableName,
     onChange: e => {
