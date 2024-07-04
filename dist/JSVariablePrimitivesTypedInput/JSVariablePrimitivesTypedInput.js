@@ -125,8 +125,8 @@ function JSVariablePrimitivesTypedInput({
       const newVariableName = e.target.value;
       setVariableName(newVariableName);
 
-      if (onVariableNameChange && varName != newVariableName) {
-        onVariableNameChange(varName, newVariableName);
+      if (onVariableNameChange && initialVariableName != newVariableName) {
+        onVariableNameChange(initialVariableName, newVariableName);
       }
     }
   }), !isEmptyType && /*#__PURE__*/React.createElement("input", {
