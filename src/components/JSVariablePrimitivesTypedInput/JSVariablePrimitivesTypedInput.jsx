@@ -177,6 +177,7 @@ function JSVariablePrimitivesTypedInput(
                     type={keyType}
                     placeholder="key"
                     value={variableName}
+                    onChange={(e) => setVariableName(e.target.value)}
                     onBlur={
                         e => {
                             const newVariableName = e.target.value;

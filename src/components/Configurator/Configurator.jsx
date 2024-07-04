@@ -176,10 +176,13 @@ function Configurator() {
                     }
                     varName={variableName}
                     setVarName={setVariableName}
+                    onVariableNameChange={(old, newValue) => setVariableName(newValue)}
                     displayVariableName={displayVariableName}
-                    onVariableChange={setVariable}
+                    
                     value={externalVariable && variable}
                     setValue={bidirectionnalBind && setVariable}
+                    onVariableChange={setVariable}
+                    
                     typeInput={inputType}
                     changeType={!keepType}
                     ref={componentRef}
