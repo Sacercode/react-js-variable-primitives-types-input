@@ -120,12 +120,12 @@ function JSVariablePrimitivesTypedInput({
     type: keyType,
     placeholder: "key",
     value: variableName,
-    onChange: e => {
+    onBlur: e => {
       const newVariableName = e.target.value;
       setVariableName(newVariableName);
 
       if (onVariableNameChange) {
-        onVariableNameChange(newVariableName);
+        onVariableNameChange(variableName, newVariableName);
       }
     }
   }), !isEmptyType && /*#__PURE__*/React.createElement("input", {
