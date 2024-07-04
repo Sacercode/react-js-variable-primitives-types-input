@@ -182,8 +182,8 @@ function JSVariablePrimitivesTypedInput(
                         e => {
                             const newVariableName = e.target.value;
                             setVariableName(newVariableName);
-                            if (onVariableNameChange && variableName != newVariableName) {
-                                onVariableNameChange(variableName, newVariableName)
+                            if (onVariableNameChange && varName != newVariableName) {
+                                onVariableNameChange(varName, newVariableName)
                             } 
                         }
                     }
