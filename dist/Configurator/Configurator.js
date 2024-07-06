@@ -56,7 +56,12 @@ function Configurator() {
       setStateName(e.target.innerText);
     },
     contentEditable: true
-  }, stateName), ", ", setterName, "] = useState(", typeof variable === "string" ? `"${variable}"` : "" + variable, ");")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "Component"), /*#__PURE__*/React.createElement("textarea", {
+  }, stateName), ", ", setterName, "] = useState(", /*#__PURE__*/React.createElement("code", {
+    onBlur: e => {
+      setVariable(e.target.innerText);
+    },
+    contentEditable: true
+  }, typeof variable === "string" ? `"${variable}"` : "" + variable), ");")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "Component"), /*#__PURE__*/React.createElement("textarea", {
     value: code,
     readOnly: true
   })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "The component"), /*#__PURE__*/React.createElement(JSVariablePrimitivesTypedInput // initialVariable={}

@@ -140,12 +140,21 @@ function Configurator() {
                         >
                             {stateName}
                         </code>
-                        , {setterName}] = useState({
-                            typeof variable === "string" ?
-                                `"${variable}"`
-                            :
-                                "" + variable
-                            }
+                        , {setterName}] = useState(
+                            <code
+                                onBlur={
+                                    (e) => {
+                                        setVariable(e.target.innerText);
+                                    }
+                                }
+                                contentEditable={true}
+                            >
+                                { typeof variable === "string" ?
+                                    `"${variable}"`
+                                :
+                                    "" + variable
+                                }
+                            </code>
                         );
                     </code>
                 </section>
