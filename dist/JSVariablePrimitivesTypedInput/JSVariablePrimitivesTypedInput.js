@@ -47,7 +47,7 @@ function JSVariablePrimitivesTypedInput({
   const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes]; // If no value and setValue given, then it work's standalone
 
   const [variableName, setLocalVariableName] = useState(varName);
-  const [variable, setLocalVariable] = useState(value || value);
+  const [variable, setLocalVariable] = useState(value);
   const setVariableName = setVarName || setLocalVariableName;
   const setVariable = setValue || setLocalVariable;
   displayVariableName = displayVariableName || variableName;
