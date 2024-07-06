@@ -25,11 +25,9 @@ import "./JSVariablePrimitivesTypedInput.scss";
 function JSVariablePrimitivesTypedInput(
     {
         // [Data](#data)
-        initialVariableName,
         varName,
         setVarName,
         
-        initialVariable,
         value,
         setValue,
         
@@ -58,15 +56,15 @@ function JSVariablePrimitivesTypedInput(
     const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes];
 
     // If no value and setValue given, then it work's standalone
-    const [variableName, setLocalVariableName] = useState(varName || initialVariableName);
-    const [variable, setLocalVariable] = useState(value || initialVariable);
+    const [variableName, setLocalVariableName] = useState(varName);
+    const [variable, setLocalVariable] = useState(value || value);
     
     const setVariableName = setVarName || setLocalVariableName;
     const setVariable = setValue || setLocalVariable;
 
     displayVariableName = displayVariableName || variableName;
 
-    const [type, setType] = useState(typeof initialVariable);
+    const [type, setType] = useState(typeof value);
     
     // Conditions 
     const isBoolean = typeof variable === "boolean";
@@ -194,8 +192,8 @@ function JSVariablePrimitivesTypedInput(
                         e => {
                             const newVariableName = e.target.value;
                             setVariableName(newVariableName);
-                            if (onVariableNameChange && initialVariableName != newVariableName) {
-                                onVariableNameChange(initialVariableName, newVariableName)
+                            if (onVariableNameChange && varName != newVariableName) {
+                                onVariableNameChange(varName, newVariableName)
                             } 
                         }
                     }

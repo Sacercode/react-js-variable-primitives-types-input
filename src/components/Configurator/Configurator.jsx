@@ -184,7 +184,7 @@ function Configurator() {
                             false
                     }
                     varName={variableName}
-                    setVarName={setVariableName}
+                    // setVarName={setVariableName}
                     onVariableNameChange={(old, newValue) => setVariableName(newValue)}
                     displayVariableName={displayVariableName}
                     

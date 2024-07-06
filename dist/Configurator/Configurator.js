@@ -70,8 +70,8 @@ function Configurator() {
       console.log("variable : ", variable);
       console.log("value : ", value);
     } : false,
-    varName: variableName,
-    setVarName: setVariableName,
+    varName: variableName // setVarName={setVariableName}
+    ,
     onVariableNameChange: (old, newValue) => setVariableName(newValue),
     displayVariableName: displayVariableName,
     value: externalVariable && variable,

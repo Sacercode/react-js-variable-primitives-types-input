@@ -22,10 +22,8 @@ import "./JSVariablePrimitivesTypedInput.scss"; // # JavaScript variable primiti
 
 function JSVariablePrimitivesTypedInput({
   // [Data](#data)
-  initialVariableName,
   varName,
   setVarName,
-  initialVariable,
   value,
   setValue,
   // [Config](#Config)
@@ -48,12 +46,12 @@ function JSVariablePrimitivesTypedInput({
   const emptyTypes = ["undefined", "object", "array"];
   const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes]; // If no value and setValue given, then it work's standalone
 
-  const [variableName, setLocalVariableName] = useState(varName || initialVariableName);
-  const [variable, setLocalVariable] = useState(value || initialVariable);
+  const [variableName, setLocalVariableName] = useState(varName);
+  const [variable, setLocalVariable] = useState(value || value);
   const setVariableName = setVarName || setLocalVariableName;
   const setVariable = setValue || setLocalVariable;
   displayVariableName = displayVariableName || variableName;
-  const [type, setType] = useState(typeof initialVariable); // Conditions 
+  const [type, setType] = useState(typeof value); // Conditions 
 
   const isBoolean = typeof variable === "boolean";
   const isNumber = !isBoolean && !isNaN(Number(variable)) && variable !== "";
@@ -130,8 +128,8 @@ function JSVariablePrimitivesTypedInput({
       const newVariableName = e.target.value;
       setVariableName(newVariableName);
 
-      if (onVariableNameChange && initialVariableName != newVariableName) {
-        onVariableNameChange(initialVariableName, newVariableName);
+      if (onVariableNameChange && varName != newVariableName) {
+        onVariableNameChange(varName, newVariableName);
       }
     }
   }), !isEmptyType && /*#__PURE__*/React.createElement("input", {
