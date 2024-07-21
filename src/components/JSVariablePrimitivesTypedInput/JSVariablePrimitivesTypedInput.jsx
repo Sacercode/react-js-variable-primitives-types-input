@@ -45,7 +45,7 @@ function JSVariablePrimitivesTypedInput(
         // [Events](#Events)
         onVariableNameChange,
         onVariableChange,
-        onEdit,
+        
         onCreate,
     },
     ref
@@ -89,11 +89,8 @@ function JSVariablePrimitivesTypedInput(
         () => {
             if(variable !== undefined) {
                 setType(Array.isArray(variable) ? "array" : typeof variable);
-                if(onVariableChange) {
-                    onVariableChange(variable);
-                }
             }
-        }, [variable, onVariableChange, setType]
+        }, [variable, setType]
     );
 
     // If external name or variable changes, we update it here
@@ -191,7 +188,6 @@ function JSVariablePrimitivesTypedInput(
                     onBlur={
                         e => {
                             const newVariableName = e.target.value;
-                            setVariableName(newVariableName);
                             if (onVariableNameChange && varName != newVariableName) {
                                 onVariableNameChange(varName, newVariableName)
                             } 
@@ -216,10 +212,11 @@ function JSVariablePrimitivesTypedInput(
                     placeholder="value"
                     onChange={changeVariableFromInput}
                     onBlur={
-                        () => {
-                            if(onEdit) {
-                                onEdit(variable);
-                            }
+                        e => {
+                            const newVariable = e.target.value;
+                            if (onVariableChange && variable != newVariable) {
+                                onVariableChange(varName, newVariable)
+                            } 
                         }
                     }
                 />

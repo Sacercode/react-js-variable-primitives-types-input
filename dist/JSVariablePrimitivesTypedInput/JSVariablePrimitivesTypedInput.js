@@ -38,7 +38,6 @@ function JSVariablePrimitivesTypedInput({
   // [Events](#Events)
   onVariableNameChange,
   onVariableChange,
-  onEdit,
   onCreate
 }, ref) {
   // ## Data
@@ -62,12 +61,8 @@ function JSVariablePrimitivesTypedInput({
   useEffect(() => {
     if (variable !== undefined) {
       setType(Array.isArray(variable) ? "array" : typeof variable);
-
-      if (onVariableChange) {
-        onVariableChange(variable);
-      }
     }
-  }, [variable, onVariableChange, setType]); // If external name or variable changes, we update it here
+  }, [variable, setType]); // If external name or variable changes, we update it here
 
   useEffect(() => {
     setVariableName(varName);
@@ -126,7 +121,6 @@ function JSVariablePrimitivesTypedInput({
     onChange: e => setVariableName(e.target.value),
     onBlur: e => {
       const newVariableName = e.target.value;
-      setVariableName(newVariableName);
 
       if (onVariableNameChange && varName != newVariableName) {
         onVariableNameChange(varName, newVariableName);
@@ -140,9 +134,11 @@ function JSVariablePrimitivesTypedInput({
     max: type == "number" && maxValue,
     placeholder: "value",
     onChange: changeVariableFromInput,
-    onBlur: () => {
-      if (onEdit) {
-        onEdit(variable);
+    onBlur: e => {
+      const newVariable = e.target.value;
+
+      if (onVariableChange && variable != newVariable) {
+        onVariableChange(varName, newVariable);
       }
     }
   }), !isEmptyType && type === "boolean" && variable && /*#__PURE__*/React.createElement("label", {
