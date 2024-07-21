@@ -151,6 +151,8 @@ function Configurator() {
                             >
                                 { typeof variable === "string" ?
                                     `"${variable}"`
+                                : typeof variable === "object" ?
+                                    "" + JSON.stringify(variable)
                                 :
                                     "" + variable
                                 }
@@ -170,7 +172,7 @@ function Configurator() {
             
             <section>
                 <h2>
-                    The component
+                    The component {variable}
                 </h2>
                 <JSVariablePrimitivesTypedInput
                     // initialVariable={}
@@ -184,13 +186,11 @@ function Configurator() {
                             false
                     }
                     varName={variableName}
-                    // setVarName={setVariableName}
-                    onVariableNameChange={(old, newValue) => setVariableName(newValue)}
+                    onVariableNameBlur={(old, newValue) => setVariableName(newValue)}
                     displayVariableName={displayVariableName}
                     
                     value={externalVariable && variable}
-                    setValue={bidirectionnalBind && setVariable}
-                    onVariableChange={setVariable}
+                    onVariableBlur={(old, newValue) => setVariable(newValue)}
                     
                     typeInput={inputType}
                     allowTypeChange={!keepType}

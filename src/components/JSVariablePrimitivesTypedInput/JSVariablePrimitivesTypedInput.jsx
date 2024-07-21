@@ -44,8 +44,8 @@ function JSVariablePrimitivesTypedInput(
         maxValue,
 
         // [Events](#Events)
-        onVariableNameChange,
-        onVariableChange,
+        onVariableNameBlur,
+        onVariableBlur,
         
         onCreate,
     },
@@ -104,6 +104,7 @@ function JSVariablePrimitivesTypedInput(
     // Change type based on a user interaction or when the variable change
     useEffect(
         () => {
+            console.log("useEffect : %o", Array.isArray(variable) ? "array" : typeof variable);
             setType(Array.isArray(variable) ? "array" : typeof variable);
         }, [variable, setType]
     );
@@ -117,8 +118,10 @@ function JSVariablePrimitivesTypedInput(
 
     useEffect(
         () => {
+            console.log("value : %o", value);
             setVariable(value);
-            setType(typeof value);
+            console.log("Array.isArray(value) ? \"array\" : typeof value : %o", Array.isArray(value) ? "array" : typeof value);
+            setType(Array.isArray(value) ? "array" : typeof value);
         }, [value]
     )
 
@@ -142,8 +145,9 @@ function JSVariablePrimitivesTypedInput(
 
     // Manage the variable change depending on user inputs
     function changeVariableFromInput(e) {
+        const isBoolean = type === "boolean";
         const newValue = (
-            type === "boolean" ?
+            isBoolean ?
                 e.target.checked
             : 
                 type === "number" ?
@@ -151,7 +155,13 @@ function JSVariablePrimitivesTypedInput(
                 :
                     e.target.value
         );
+
+        if (isBoolean) {
+            onVariableBlur(varName, e.target.checked);
+        }
         
+
+        console.log('idk ? : %o', newValue);
         setVariable(newValue);
     }
 
@@ -167,8 +177,10 @@ function JSVariablePrimitivesTypedInput(
             "array": []
         }
         
+        console.log('mapping[newType] : %o', mapping[newType]);
         setVariable(mapping[newType]);
-
+        onVariableBlur(varName, mapping[newType])
+        console.log("newType : %o", newType);
         setType(newType);
     }
 
@@ -190,6 +202,8 @@ function JSVariablePrimitivesTypedInput(
         handleNewType(value);
     }
 
+    console.log("variable : %o", variable);
+    console.log("type : %o", type);
     // Below is the component display structure 
     return (
         <div className="js-input-typed-var">
@@ -203,10 +217,7 @@ function JSVariablePrimitivesTypedInput(
                     onChange={(e) => setVariableName(e.target.value)}
                     onBlur={
                         e => {
-                            const newVariableName = e.target.value;
-                            if (onVariableNameChange && varName != newVariableName) {
-                                onVariableNameChange(varName, newVariableName)
-                            } 
+                            onVariableNameBlur(varName, variableName)
                         }
                     }
                 />
@@ -229,10 +240,8 @@ function JSVariablePrimitivesTypedInput(
                     onChange={changeVariableFromInput}
                     onBlur={
                         e => {
-                            const newVariable = e.target.value;
-                            if (onVariableChange && variable != newVariable) {
-                                onVariableChange(varName, newVariable)
-                            } 
+                            console.log("variable : %o", variable);
+                            onVariableBlur(varName, variable); 
                         }
                     }
                 />

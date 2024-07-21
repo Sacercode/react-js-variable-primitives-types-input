@@ -61,22 +61,20 @@ function Configurator() {
       setVariable(e.target.innerText);
     },
     contentEditable: true
-  }, typeof variable === "string" ? `"${variable}"` : "" + variable), ");")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "Component"), /*#__PURE__*/React.createElement("textarea", {
+  }, typeof variable === "string" ? `"${variable}"` : typeof variable === "object" ? "" + JSON.stringify(variable) : "" + variable), ");")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "Component"), /*#__PURE__*/React.createElement("textarea", {
     value: code,
     readOnly: true
-  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "The component"), /*#__PURE__*/React.createElement(JSVariablePrimitivesTypedInput // initialVariable={}
+  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "The component ", variable), /*#__PURE__*/React.createElement(JSVariablePrimitivesTypedInput // initialVariable={}
   , {
     onCreate: onCreate ? (variable, value) => {
       console.log("variable : ", variable);
       console.log("value : ", value);
     } : false,
-    varName: variableName // setVarName={setVariableName}
-    ,
-    onVariableNameChange: (old, newValue) => setVariableName(newValue),
+    varName: variableName,
+    onVariableNameBlur: (old, newValue) => setVariableName(newValue),
     displayVariableName: displayVariableName,
     value: externalVariable && variable,
-    setValue: bidirectionnalBind && setVariable,
-    onVariableChange: setVariable,
+    onVariableBlur: (old, newValue) => setVariable(newValue),
     typeInput: inputType,
     allowTypeChange: !keepType,
     ref: componentRef
