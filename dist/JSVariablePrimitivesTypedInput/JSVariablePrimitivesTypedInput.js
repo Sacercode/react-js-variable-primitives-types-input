@@ -59,7 +59,9 @@ function JSVariablePrimitivesTypedInput({
   const isEmptyType = useMemo(() => emptyTypes.includes(type), [type]); // Change type based on a user interaction or when the variable change
 
   useEffect(() => {
-    if (variable !== undefined) {
+    if ([undefined, null].includes(variable)) {
+      setType(variable);
+    } else {
       setType(Array.isArray(variable) ? "array" : typeof variable);
     }
   }, [variable, setType]); // If external name or variable changes, we update it here
