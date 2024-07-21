@@ -55,7 +55,7 @@ function JSVariablePrimitivesTypedInput(
     const emptyTypes = ["undefined", "object", "array"]
     const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes];
 
-    // If no value and setValue given, then it work's standalone
+    // If no value and setValue given, then it works standalone
     const [variableName, setLocalVariableName] = useState(varName);
     const [variable, setLocalVariable] = useState(value);
     
@@ -99,13 +99,13 @@ function JSVariablePrimitivesTypedInput(
     // If external name or variable changes, we update it here
     useEffect(
         () => {
-            setLocalVariableName(varName);
+            setVariableName(varName);
         }, [varName]
     )
 
     useEffect(
         () => {
-            setLocalVariable(value);
+            setVariable(value);
         }, [value]
     )
 

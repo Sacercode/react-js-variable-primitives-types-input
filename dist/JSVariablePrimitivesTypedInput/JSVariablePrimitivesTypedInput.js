@@ -44,7 +44,7 @@ function JSVariablePrimitivesTypedInput({
   // ## Data
   const jsTypes = ["string", "number", "boolean"];
   const emptyTypes = ["undefined", "object", "array"];
-  const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes]; // If no value and setValue given, then it work's standalone
+  const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes]; // If no value and setValue given, then it works standalone
 
   const [variableName, setLocalVariableName] = useState(varName);
   const [variable, setLocalVariable] = useState(value);
@@ -70,10 +70,10 @@ function JSVariablePrimitivesTypedInput({
   }, [variable, onVariableChange, setType]); // If external name or variable changes, we update it here
 
   useEffect(() => {
-    setLocalVariableName(varName);
+    setVariableName(varName);
   }, [varName]);
   useEffect(() => {
-    setLocalVariable(value);
+    setVariable(value);
   }, [value]); // Allow upper parents to get data or functions through "ref"
 
   useImperativeHandle(ref, () => ({
