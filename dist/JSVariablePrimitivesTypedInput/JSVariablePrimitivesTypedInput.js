@@ -1,6 +1,7 @@
 import React, { useEffect, useImperativeHandle, useState, forwardRef, useMemo } from "react";
 import "./JSVariablePrimitivesTypedInput.scss"; // # JavaScript variable primitives typed input
 // Main JavaScript variables types manager.
+// ## Introduction
 // By default, creating a named variable ends up in `undefined` value.
 // ```js
 //     let value; // Will be `undefined`
@@ -15,12 +16,11 @@ import "./JSVariablePrimitivesTypedInput.scss"; // # JavaScript variable primiti
 //     let array = [];
 //     let object = null; // typeof null === "object"
 // ```
-// Note : 
-// - It won't display arrays or objects, this task will be [ObjectManager]()'s responsability.
-// - It only handles creation of empty arrays []
-// - And empty objects, therefore : null ;)
+// ## Usage 
 
-function JSVariablePrimitivesTypedInput({
+function JSVariablePrimitivesTypedInput( // The following destructure the react props you can pass to this component as jsx tag attributes
+// <JSVariablePrimitivesTypesInput variable={yourVariable} ... />
+{
   // [Data](#data)
   varName,
   setVarName,
@@ -29,7 +29,8 @@ function JSVariablePrimitivesTypedInput({
   // [Config](#Config)
   displayVariableName = false,
   typeInput = "select",
-  changeType = false,
+  // ["select", "button"]
+  allowTypeChange = false,
   keyType,
   minKey,
   maxKey,
@@ -39,31 +40,42 @@ function JSVariablePrimitivesTypedInput({
   onVariableNameChange,
   onVariableChange,
   onCreate
-}, ref) {
+}, ref // Note : 
+// - It won't display arrays or objects, this task will be [ObjectManager]()'s responsability.
+// - It only handles creation of empty arrays []
+// - And empty objects, therefore : null ;)
+) {
   // ## Data
-  const jsTypes = ["string", "number", "boolean"];
+  // ### Javascript types
+  // In computer languages, we can store data as variables, with different types depending on how information is encoded.
+  // One of the most primitive data type is boolean, true, or false
+  // The most comprehensive javascript data type is number, which respresents all numeric values
+  // Character strings are basicly words
+  // They are the basic JS Types, that we can list as follows :
+  const primitivesJSTypes = ["string", "number", "boolean"]; // Below empty types are javascript variable types that are not displayed by this component.
+  // By default, object value is null, which represents an undefined object.
+  // Contrary to undefined and null, array isn't really an empty type, but this code initialized it as so : []
+
   const emptyTypes = ["undefined", "object", "array"];
-  const jsTypesIncludingEmpty = [...jsTypes, ...emptyTypes]; // If no value and setValue given, then it works standalone
+  const jsTypesIncludingEmpty = [...primitivesJSTypes, ...emptyTypes]; // ### Variable informations
 
   const [variableName, setLocalVariableName] = useState(varName);
   const [variable, setLocalVariable] = useState(value);
+  const [type, setType] = useState(typeof value); // If no value and setValue given, then it works standalone
+
   const setVariableName = setVarName || setLocalVariableName;
   const setVariable = setValue || setLocalVariable;
-  displayVariableName = displayVariableName || variableName;
-  const [type, setType] = useState(typeof value); // Conditions 
+  displayVariableName = displayVariableName !== undefined ? displayVariableName : variableName; // ## Conditions and checks 
 
   const isBoolean = typeof variable === "boolean";
   const isNumber = !isBoolean && !isNaN(Number(variable)) && variable !== "";
-  const typeofVar = isNumber ? "number" : isBoolean ? "boolean" : typeof variable //"string"
+  const typeofVariable = isNumber ? "number" : isBoolean ? "boolean" : typeof variable //"string"
   ;
-  const isEmptyType = useMemo(() => emptyTypes.includes(type), [type]); // Change type based on a user interaction or when the variable change
+  const isEmptyType = useMemo(() => emptyTypes.includes(type), [type]); // ## Variable changes specific code
+  // Change type based on a user interaction or when the variable change
 
   useEffect(() => {
-    if ([undefined, null].includes(variable)) {
-      setType(variable);
-    } else {
-      setType(Array.isArray(variable) ? "array" : typeof variable);
-    }
+    setType(Array.isArray(variable) ? "array" : typeof variable);
   }, [variable, setType]); // If external name or variable changes, we update it here
 
   useEffect(() => {
@@ -71,12 +83,13 @@ function JSVariablePrimitivesTypedInput({
   }, [varName]);
   useEffect(() => {
     setVariable(value);
+    setType(typeof value);
   }, [value]); // Allow upper parents to get data or functions through "ref"
 
   useImperativeHandle(ref, () => ({
     value: () => variable,
     type: () => type,
-    valueCode: () => typeofVar === "string" ? `"${variable}"` : !variable ? variable : variable.toString()
+    valueCode: () => typeofVariable === "string" ? `"${variable}"` : !variable ? variable : variable.toString()
   })); // Manage the variable change depending on user inputs
 
   function changeVariableFromInput(e) {
@@ -97,11 +110,11 @@ function JSVariablePrimitivesTypedInput({
     };
     setVariable(mapping[newType]);
     setType(newType);
-  } // Change for the next type in the jsTypes array list.
+  } // Change for the next type in the primitivesJSTypes array list.
 
 
   function setNextType() {
-    const newType = jsTypes[(jsTypes.findIndex(type => type === typeofVar) + 1) % jsTypes.length];
+    const newType = primitivesJSTypes[(primitivesJSTypes.findIndex(type => type === typeofVariable) + 1) % primitivesJSTypes.length];
     handleNewType(newType);
   } // Self explanatory function names :) 
 
@@ -145,8 +158,8 @@ function JSVariablePrimitivesTypedInput({
     }
   }), !isEmptyType && type === "boolean" && variable && /*#__PURE__*/React.createElement("label", {
     className: "check-mark"
-  }, "\u2713"), changeType && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
-    className: "changeType",
+  }, "\u2713"), allowTypeChange && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
+    className: "allowTypeChange",
     onClick: setNextType
   }, type), typeInput === "select" && /*#__PURE__*/React.createElement("select", {
     value: type,

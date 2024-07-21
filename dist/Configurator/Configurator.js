@@ -78,7 +78,7 @@ function Configurator() {
     setValue: bidirectionnalBind && setVariable,
     onVariableChange: setVariable,
     typeInput: inputType,
-    changeType: !keepType,
+    allowTypeChange: !keepType,
     ref: componentRef
   })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "API"), /*#__PURE__*/React.createElement("p", null, "You can read the component value, type, and the value code using ref on the component"), /*#__PURE__*/React.createElement("p", null, "If you didn't check bidirectionnal bind, info may be outdaded, if so click the Refresh button."), /*#__PURE__*/React.createElement("button", {
     onClick: forceUpdate

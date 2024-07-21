@@ -193,7 +193,7 @@ function Configurator() {
                     onVariableChange={setVariable}
                     
                     typeInput={inputType}
-                    changeType={!keepType}
+                    allowTypeChange={!keepType}
                     ref={componentRef}
                 />
             </section>
