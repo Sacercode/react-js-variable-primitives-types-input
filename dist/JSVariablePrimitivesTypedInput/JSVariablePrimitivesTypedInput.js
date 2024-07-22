@@ -75,7 +75,6 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
   // Change type based on a user interaction or when the variable change
 
   useEffect(() => {
-    console.log("useEffect : %o", Array.isArray(variable) ? "array" : typeof variable);
     setType(Array.isArray(variable) ? "array" : typeof variable);
   }, [variable, setType]); // If external name or variable changes, we update it here
 
@@ -83,9 +82,7 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
     setVariableName(varName);
   }, [varName]);
   useEffect(() => {
-    console.log("value : %o", value);
     setVariable(value);
-    console.log("Array.isArray(value) ? \"array\" : typeof value : %o", Array.isArray(value) ? "array" : typeof value);
     setType(Array.isArray(value) ? "array" : typeof value);
   }, [value]); // Allow upper parents to get data or functions through "ref"
 
@@ -103,7 +100,6 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
       onVariableBlur(varName, e.target.checked);
     }
 
-    console.log('idk ? : %o', newValue);
     setVariable(newValue);
   } // Set variable to a default value when user decides
   // to change the type from the dedicated input
@@ -118,10 +114,8 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
       "object": null,
       "array": []
     };
-    console.log('mapping[newType] : %o', mapping[newType]);
     setVariable(mapping[newType]);
     onVariableBlur(varName, mapping[newType]);
-    console.log("newType : %o", newType);
     setType(newType);
   } // Change for the next type in the primitivesJSTypes array list.
 
@@ -135,10 +129,8 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
   function onTypeSelectChange(e) {
     const value = e.target.value;
     handleNewType(value);
-  }
+  } // Below is the component display structure 
 
-  console.log("variable : %o", variable);
-  console.log("type : %o", type); // Below is the component display structure 
 
   return /*#__PURE__*/React.createElement("div", {
     className: "js-input-typed-var"
@@ -161,7 +153,6 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
     placeholder: "value",
     onChange: changeVariableFromInput,
     onBlur: e => {
-      console.log("variable : %o", variable);
       onVariableBlur(varName, variable);
     }
   }), !isEmptyType && type === "boolean" && variable && /*#__PURE__*/React.createElement("label", {
