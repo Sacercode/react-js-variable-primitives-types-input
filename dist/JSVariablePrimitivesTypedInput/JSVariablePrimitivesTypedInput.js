@@ -37,8 +37,8 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
   minValue,
   maxValue,
   // [Events](#Events)
-  onVariableNameBlur,
-  onVariableBlur,
+  onVariableNameBlur = () => {},
+  onVariableBlur = () => {},
   onCreate
 }, ref // Note : 
 // - It won't display arrays or objects, this task will be [ObjectManager]()'s responsability.

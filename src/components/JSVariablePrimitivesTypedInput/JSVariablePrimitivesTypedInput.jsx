@@ -44,8 +44,8 @@ function JSVariablePrimitivesTypedInput(
         maxValue,
 
         // [Events](#Events)
-        onVariableNameBlur,
-        onVariableBlur,
+        onVariableNameBlur = () => {},
+        onVariableBlur = () => {},
         
         onCreate,
     },
