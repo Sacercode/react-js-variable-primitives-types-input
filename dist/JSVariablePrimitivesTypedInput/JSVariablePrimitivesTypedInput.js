@@ -31,6 +31,7 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
   typeInput = "select",
   // ["select", "button"]
   allowTypeChange = false,
+  readonly = false,
   keyType,
   minKey,
   maxKey,
@@ -143,7 +144,8 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
     onChange: e => setVariableName(e.target.value),
     onBlur: e => {
       onVariableNameBlur(varName, variableName);
-    }
+    },
+    disabled: readonly
   }), !isEmptyType && /*#__PURE__*/React.createElement("input", {
     value: variable,
     checked: type === "boolean" && variable,
@@ -154,10 +156,11 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
     onChange: changeVariableFromInput,
     onBlur: e => {
       onVariableBlur(varName, variable);
-    }
+    },
+    disabled: readonly
   }), !isEmptyType && type === "boolean" && variable && /*#__PURE__*/React.createElement("label", {
     className: "check-mark"
-  }, "\u2713"), allowTypeChange && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
+  }, "\u2713"), allowTypeChange && !readonly && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
     className: "allowTypeChange",
     onClick: setNextType
   }, type), typeInput === "select" && /*#__PURE__*/React.createElement("select", {

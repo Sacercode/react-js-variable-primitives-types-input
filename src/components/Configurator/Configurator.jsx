@@ -12,6 +12,7 @@ function Configurator() {
     const [keepType, setKeepType] = useState(false);
     const [externalVariable, setExternalVariable] = useState(false);
     const [bidirectionnalBind, setBidirectionnalBind] = useState(false);
+    const [readonly, setReadonly] = useState(false);
     const setterName = "set" + (stateName[0] && stateName[0].toUpperCase()) + stateName.slice(1);
     const [, forceUpdate] = useReducer(x => x + 1, 0);
 
@@ -70,24 +71,22 @@ function Configurator() {
                 />
             </section>
             
-            { externalVariable && (
-                <>
-                    <section>
-                        <label>Keep variable type</label>
-                        <input type="checkbox" onChange={e => setKeepType(e.target.checked)}/>
-                    </section>
+            <section>
+                <label>Keep variable type</label>
+                <input type="checkbox" onChange={e => setKeepType(e.target.checked)}/>
+            </section>
 
-                    <section>
-                        <label>Bidirectionnal bind</label>
-                        <input
-                            type="checkbox"
-                            checked={bidirectionnalBind}
-                            onChange={
-                                (e) => setBidirectionnalBind(e.target.checked)
-                            }
-                        />
-                    </section>
-                </>
+            { externalVariable && (
+                <section>
+                    <label>Bidirectionnal bind</label>
+                    <input
+                        type="checkbox"
+                        checked={bidirectionnalBind}
+                        onChange={
+                            (e) => setBidirectionnalBind(e.target.checked)
+                        }
+                    />
+                </section>
             )}
 
             <section>
@@ -118,6 +117,10 @@ function Configurator() {
                         (e) => setOnCreate(e.target.checked)
                     }
                 />
+            </section>
+            <section>
+                <label>Readonly mode</label>
+                <input type="checkbox" checked={readonly} onChange={e => setReadonly(e.target.checked)}/>
             </section>
             
             <h2>Code</h2>
@@ -191,6 +194,7 @@ function Configurator() {
                     
                     value={externalVariable && variable}
                     onVariableBlur={(old, newValue) => setVariable(newValue)}
+                    readonly={readonly}
                     
                     typeInput={inputType}
                     allowTypeChange={!keepType}

@@ -12,6 +12,7 @@ function Configurator() {
   const [keepType, setKeepType] = useState(false);
   const [externalVariable, setExternalVariable] = useState(false);
   const [bidirectionnalBind, setBidirectionnalBind] = useState(false);
+  const [readonly, setReadonly] = useState(false);
   const setterName = "set" + (stateName[0] && stateName[0].toUpperCase()) + stateName.slice(1);
   const [, forceUpdate] = useReducer(x => x + 1, 0);
   const componentRef = useRef(null);
@@ -32,14 +33,14 @@ function Configurator() {
     type: "checkbox",
     checked: externalVariable,
     onChange: e => setExternalVariable(e.target.checked)
-  })), externalVariable && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Keep variable type"), /*#__PURE__*/React.createElement("input", {
+  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Keep variable type"), /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
     onChange: e => setKeepType(e.target.checked)
-  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Bidirectionnal bind"), /*#__PURE__*/React.createElement("input", {
+  })), externalVariable && /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Bidirectionnal bind"), /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
     checked: bidirectionnalBind,
     onChange: e => setBidirectionnalBind(e.target.checked)
-  }))), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Display variable name"), /*#__PURE__*/React.createElement("input", {
+  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Display variable name"), /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
     checked: displayVariableName,
     onChange: e => setDisplayVariableName(e.target.checked)
@@ -51,6 +52,10 @@ function Configurator() {
     type: "checkbox",
     checked: onCreate,
     onChange: e => setOnCreate(e.target.checked)
+  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Readonly mode"), /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: readonly,
+    onChange: e => setReadonly(e.target.checked)
   })), /*#__PURE__*/React.createElement("h2", null, "Code"), externalVariable && /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "External state"), /*#__PURE__*/React.createElement("p", null, "Dotted fields are editable :)"), /*#__PURE__*/React.createElement("code", null, "const [", /*#__PURE__*/React.createElement("code", {
     onBlur: e => {
       setStateName(e.target.innerText);
@@ -75,6 +80,7 @@ function Configurator() {
     displayVariableName: displayVariableName,
     value: externalVariable && variable,
     onVariableBlur: (old, newValue) => setVariable(newValue),
+    readonly: readonly,
     typeInput: inputType,
     allowTypeChange: !keepType,
     ref: componentRef

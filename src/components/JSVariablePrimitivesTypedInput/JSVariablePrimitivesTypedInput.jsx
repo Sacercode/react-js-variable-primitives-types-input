@@ -36,6 +36,7 @@ function JSVariablePrimitivesTypedInput(
         displayVariableName = false,
         typeInput = "select", // ["select", "button"]
         allowTypeChange = false,
+        readonly = false,
 
         keyType,
         minKey,
@@ -211,6 +212,7 @@ function JSVariablePrimitivesTypedInput(
                             onVariableNameBlur(varName, variableName)
                         }
                     }
+                    disabled={readonly}
                 />
             )}
             { !isEmptyType && (
@@ -234,12 +236,13 @@ function JSVariablePrimitivesTypedInput(
                             onVariableBlur(varName, variable); 
                         }
                     }
+                    disabled={readonly}
                 />
             )}
             { (!isEmptyType && (type === "boolean" && variable)) && (
                 <label className="check-mark">✓</label>
             )}
-            {allowTypeChange && (
+            {(allowTypeChange && !readonly) && (
                 <>
                     {typeInput === "button" && (
 
