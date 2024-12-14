@@ -225,8 +225,8 @@ function JSVariablePrimitivesTypedInput(
                         :
                             "number"
                     }
-                    min={type == "number" && minValue}
-                    max={type == "number" && maxValue}
+                    min={type == "number" ? minValue : undefined}
+                    max={type == "number" ? maxValue : undefined}
                     placeholder="value"
                     onChange={changeVariableFromInput}
                     onBlur={

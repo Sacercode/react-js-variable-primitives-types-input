@@ -148,8 +148,8 @@ function JSVariablePrimitivesTypedInput( // The following destructure the react 
     value: variable,
     checked: type === "boolean" && variable,
     type: type === "boolean" ? "checkbox" : type === "string" ? "text" : "number",
-    min: type == "number" && minValue,
-    max: type == "number" && maxValue,
+    min: type == "number" ? minValue : undefined,
+    max: type == "number" ? maxValue : undefined,
     placeholder: "value",
     onChange: changeVariableFromInput,
     onBlur: e => {
