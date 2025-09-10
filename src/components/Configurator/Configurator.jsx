@@ -144,6 +144,7 @@ function Configurator() {
                             {stateName}
                         </code>
                         , {setterName}] = useState(
+                            { typeof variable === "string" && `"`}
                             <code
                                 onBlur={
                                     (e) => {
@@ -153,13 +154,14 @@ function Configurator() {
                                 contentEditable={true}
                             >
                                 { typeof variable === "string" ?
-                                    `"${variable}"`
+                                    variable
                                 : typeof variable === "object" ?
                                     "" + JSON.stringify(variable)
                                 :
                                     "" + variable
                                 }
                             </code>
+                            { typeof variable === "string" && `"`}
                         );
                     </code>
                 </section>
@@ -175,7 +177,7 @@ function Configurator() {
             
             <section>
                 <h2>
-                    The component {variable}
+                    The component
                 </h2>
                 <JSVariablePrimitivesTypedInput
                     // initialVariable={}

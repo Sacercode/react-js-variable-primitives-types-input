@@ -99,13 +99,33 @@ function JSVariablePrimitivesTypedInput(
         [type]
     );
 
+    function isStringURL(string) {
+        return string && string.length > 0 && string.match(/^(http|https):\/\//);
+    }
 
     // ## Variable changes specific code
 
     // Change type based on a user interaction or when the variable change
     useEffect(
         () => {
-            setType(Array.isArray(variable) ? "array" : typeof variable);
+            function isJSONObjectOrArray(str) {
+                try {
+                    const parsed = JSON.parse(str);
+                    return typeof parsed === "object" && parsed !== null;
+                } catch (e) {
+                    return false;
+                }
+            }
+            if (typeof variable == "string" && !isNaN(parseFloat(variable))) {
+                setType("number");
+            }
+            else if (typeof variable == "string" && isJSONObjectOrArray(variable)) {
+                setType("object");
+            }
+            else {
+                console.log("HERE");
+                setType(Array.isArray(variable) ? "array" : typeof variable);
+            }
         }, [variable, setType]
     );
 
@@ -124,7 +144,7 @@ function JSVariablePrimitivesTypedInput(
     )
 
 
-    // Allow upper parents to get data or functions through "ref"
+    // Allows upper parents to get data or functions through "ref"
     useImperativeHandle(
         ref,
         () => ({
@@ -199,45 +219,100 @@ function JSVariablePrimitivesTypedInput(
     // Below is the component display structure 
     return (
         <div className="js-input-typed-var">
+            {/* Key */}
             { displayVariableName && (
-                <input
-                    min={minKey}
-                    max={maxKey}
-                    type={keyType}
-                    placeholder="key"
-                    value={variableName}
-                    onChange={(e) => setVariableName(e.target.value)}
-                    onBlur={
-                        e => {
-                            onVariableNameBlur(varName, variableName)
+                isStringURL(variableName) ? (
+                    <>
+                        <a href={variableName} alt={"Lien vers" + variableName} target="_blank" rel="noopener noreferrer">🔗</a>
+                        <input
+                            min={minKey}
+                            max={maxKey}
+                            type={keyType}
+                            placeholder="key"
+                            value={variableName}
+                            onChange={(e) => setVariableName(e.target.value)}
+                            onBlur={
+                                e => {
+                                    onVariableNameBlur(varName, variableName)
+                                }
+                            }
+                            disabled={readonly}
+                            autoFocus={true}
+                        />
+                    </>
+                ) : (
+                    <input
+                        min={minKey}
+                        max={maxKey}
+                        type={keyType}
+                        placeholder="key"
+                        value={variableName}
+                        onChange={(e) => setVariableName(e.target.value)}
+                        onBlur={
+                            e => {
+                                onVariableNameBlur(varName, variableName)
+                            }
                         }
-                    }
-                    disabled={readonly}
-                />
+                        autoFocus={true}
+                        disabled={readonly}
+                    />
+                )
             )}
+
+            {/* Value */}
             { !isEmptyType && (
-                <input 
-                    value={variable}
-                    checked={type === "boolean" && variable}
-                    type={
-                        type === "boolean" ?
-                            "checkbox"
-                        : type === "string" ?
-                            "text"
-                        :
-                            "number"
-                    }
-                    min={type == "number" ? minValue : undefined}
-                    max={type == "number" ? maxValue : undefined}
-                    placeholder="value"
-                    onChange={changeVariableFromInput}
-                    onBlur={
-                        e => {
-                            onVariableBlur(varName, variable); 
+                isStringURL(variable) ? (
+                    <>
+                        <a href={variable} alt={"Lien vers" + variable} target="_blank" rel="noopener noreferrer">🔗</a>
+                        <input 
+                            value={variable}
+                            checked={type === "boolean" && variable}
+                            type={
+                                type === "boolean" ?
+                                    "checkbox"
+                                : type === "string" ?
+                                    "text"
+                                :
+                                    "number"
+                            }
+                            min={type == "number" ? minValue : undefined}
+                            max={type == "number" ? maxValue : undefined}
+                            placeholder="value"
+                            onChange={changeVariableFromInput}
+                            onBlur={
+                                e => {
+                                    onVariableBlur(varName, variable); 
+                                }
+                            }
+                            autoFocus={true}
+                            disabled={readonly}
+                        />
+                    </>
+                ) : (
+                    <input 
+                        value={variable}
+                        checked={type === "boolean" && variable}
+                        type={
+                            type === "boolean" ?
+                                "checkbox"
+                            : type === "string" ?
+                                "text"
+                            :
+                                "number"
                         }
-                    }
-                    disabled={readonly}
-                />
+                        min={type == "number" ? minValue : undefined}
+                        max={type == "number" ? maxValue : undefined}
+                        placeholder="value"
+                        onChange={changeVariableFromInput}
+                        onBlur={
+                            e => {
+                                onVariableBlur(varName, variable); 
+                            }
+                        }
+                        autoFocus={true}
+                        disabled={readonly}
+                    />
+                )
             )}
             { (!isEmptyType && (type === "boolean" && variable)) && (
                 <label className="check-mark">✓</label>
