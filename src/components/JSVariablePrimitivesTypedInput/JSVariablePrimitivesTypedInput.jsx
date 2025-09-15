@@ -99,8 +99,13 @@ function JSVariablePrimitivesTypedInput(
         [type]
     );
 
-    function isStringURL(string) {
-        return string && string.length > 0 && string.match(/^(http|https):\/\//);
+    function isStringLink(string) {
+        return string && string.length > 0 
+        && (
+            ["https://", "http://", "www.", "./", "/"].some(
+                (prefix) => string.startsWith(prefix)
+            )
+        );
     }
 
     // ## Variable changes specific code
@@ -221,9 +226,9 @@ function JSVariablePrimitivesTypedInput(
         <div className="js-input-typed-var">
             {/* Key */}
             { displayVariableName && (
-                isStringURL(variableName) ? (
-                    <>
-                        <a href={variableName} alt={"Lien vers" + variableName} target="_blank" rel="noopener noreferrer">🔗</a>
+                isStringLink(variableName) ? (
+                    <div className="input-wrapper">
+                        <a className="link" href={variableName} alt={"Lien vers" + variableName} target="_blank" rel="noopener noreferrer">🔗</a>
                         <input
                             min={minKey}
                             max={maxKey}
@@ -239,7 +244,7 @@ function JSVariablePrimitivesTypedInput(
                             disabled={readonly}
                             autoFocus={true}
                         />
-                    </>
+                    </div>
                 ) : (
                     <input
                         min={minKey}
@@ -261,9 +266,9 @@ function JSVariablePrimitivesTypedInput(
 
             {/* Value */}
             { !isEmptyType && (
-                isStringURL(variable) ? (
-                    <>
-                        <a href={variable} alt={"Lien vers" + variable} target="_blank" rel="noopener noreferrer">🔗</a>
+                isStringLink(variable) ? (
+                    <div className="input-wrapper">
+                        <a className="link" href={variable} alt={"Lien vers" + variable} target="_blank" rel="noopener noreferrer">🔗</a>
                         <input 
                             value={variable}
                             checked={type === "boolean" && variable}
@@ -287,7 +292,7 @@ function JSVariablePrimitivesTypedInput(
                             autoFocus={true}
                             disabled={readonly}
                         />
-                    </>
+                    </div>
                 ) : (
                     <input 
                         value={variable}

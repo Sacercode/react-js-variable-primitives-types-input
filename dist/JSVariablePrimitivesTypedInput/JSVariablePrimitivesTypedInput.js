@@ -82,8 +82,8 @@ function JSVariablePrimitivesTypedInput(
   //"string"
   ;
   const isEmptyType = useMemo(() => emptyTypes.includes(type), [type]);
-  function isStringURL(string) {
-    return string && string.length > 0 && string.match(/^(http|https):\/\//);
+  function isStringLink(string) {
+    return string && string.length > 0 && ["https://", "http://", "www.", "./", "/"].some(prefix => string.startsWith(prefix));
   }
 
   // ## Variable changes specific code
@@ -165,7 +165,10 @@ function JSVariablePrimitivesTypedInput(
   // Below is the component display structure 
   return /*#__PURE__*/React.createElement("div", {
     className: "js-input-typed-var"
-  }, displayVariableName && (isStringURL(variableName) ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("a", {
+  }, displayVariableName && (isStringLink(variableName) ? /*#__PURE__*/React.createElement("div", {
+    className: "input-wrapper"
+  }, /*#__PURE__*/React.createElement("a", {
+    className: "link",
     href: variableName,
     alt: "Lien vers" + variableName,
     target: "_blank",
@@ -194,7 +197,10 @@ function JSVariablePrimitivesTypedInput(
     },
     autoFocus: true,
     disabled: readonly
-  })), !isEmptyType && (isStringURL(variable) ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("a", {
+  })), !isEmptyType && (isStringLink(variable) ? /*#__PURE__*/React.createElement("div", {
+    className: "input-wrapper"
+  }, /*#__PURE__*/React.createElement("a", {
+    className: "link",
     href: variable,
     alt: "Lien vers" + variable,
     target: "_blank",

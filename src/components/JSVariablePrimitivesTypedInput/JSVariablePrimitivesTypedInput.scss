@@ -33,4 +33,22 @@ $height: 24px;
             }
         }
     }
+
+    .input-wrapper {
+        position: relative;
+        display: flex;
+    }
+
+    .link {
+        position: absolute;
+        top: 50%;
+        right: 0px;
+        transform: translateY(-50%);
+        text-decoration: none;
+        font-size: 1.2em;
+        color: black;
+        &:hover {
+            color: #5555ff;
+        }
+    }
 }
