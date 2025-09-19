@@ -128,7 +128,6 @@ function JSVariablePrimitivesTypedInput(
                 setType("object");
             }
             else {
-                console.log("HERE");
                 setType(Array.isArray(variable) ? "array" : typeof variable);
             }
         }, [variable, setType]
