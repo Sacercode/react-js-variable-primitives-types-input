@@ -6,6 +6,7 @@ function Configurator() {
     const [variable, setVariable] = useState("test");
     const [variableName, setVariableName] = useState();
     const [displayVariableName, setDisplayVariableName] = useState(false);
+    const [displayVariableDeclarationTypes, setDisplayVariableDeclarationTypes] = useState(false);
     const [onCreate, setOnCreate] = useState(false);
     const [inputType, setInputType] = useState("select");
     const [stateName, setStateName] = useState("state");
@@ -21,6 +22,7 @@ function Configurator() {
 
     const code = "<JSVariablePrimitivesTypedInput\n"
         + (displayVariableName ? "\tdisplayVariableName={true}\n" : "")
+        + (displayVariableDeclarationTypes ? "\tdisplayVariableDeclarationTypes={true}\n" : "")
         + (variableName ? "\tvarName=\"" + variableName + "\"\n" : "")
         + (externalVariable ? "\tvalue={" + stateName + "}\n" : "")
         + (bidirectionnalBind ? "\tsetValue={" + setterName + "}\n" : "")
@@ -89,6 +91,12 @@ function Configurator() {
                 </section>
             )}
 
+            
+            <section>
+                <label>Show variable declaration types</label>
+                <input type="checkbox" checked={displayVariableDeclarationTypes} onChange={e => setDisplayVariableDeclarationTypes(e.target.checked)}/>
+            </section>
+
             <section>
                 <label>Display variable name</label>
                 <input
@@ -106,6 +114,7 @@ function Configurator() {
                     <input type="text" value={variableName} onChange={e => setVariableName(e.target.value)}/>
                 </section>
             )}
+
 
             
             <section>
@@ -180,7 +189,6 @@ function Configurator() {
                     The component
                 </h2>
                 <JSVariablePrimitivesTypedInput
-                    // initialVariable={}
                     onCreate={
                         onCreate ?
                             (variable, value) => {
@@ -193,6 +201,7 @@ function Configurator() {
                     varName={variableName}
                     onVariableNameBlur={(old, newValue) => setVariableName(newValue)}
                     displayVariableName={displayVariableName}
+                    displayVariableDeclarationTypes={displayVariableDeclarationTypes}
                     
                     value={externalVariable && variable}
                     onVariableBlur={(old, newValue) => setVariable(newValue)}
@@ -224,6 +233,11 @@ function Configurator() {
             <section>
                 <label>componentRef.current.valueCode() : </label>
                 {componentRef.current && componentRef.current.valueCode() + ""}
+            </section>
+
+            <section>
+                <label>componentRef.current.getVariableAsCode() : </label>
+                {componentRef.current && componentRef.current.getVariableAsCode() + ""}
             </section>
         </main>
     );

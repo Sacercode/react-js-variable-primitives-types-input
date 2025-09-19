@@ -37,6 +37,7 @@ function JSVariablePrimitivesTypedInput(
         typeInput = "select", // ["select", "button"]
         allowTypeChange = false,
         readonly = false,
+        displayVariableDeclarationTypes= false,
 
         keyType,
         minKey,
@@ -74,6 +75,8 @@ function JSVariablePrimitivesTypedInput(
     const [variableName, setLocalVariableName] = useState(varName);
     const [variable, setLocalVariable] = useState(value);
     const [type, setType] = useState(typeof value);
+
+    const [variableDeclarationType, setVariableDeclarationType] = useState("let");
     
     // If no value and setValue given, then it works standalone
     const setVariableName = setVarName || setLocalVariableName;
@@ -162,6 +165,20 @@ function JSVariablePrimitivesTypedInput(
                 :
                     variable.toString()
             ),
+            getVariableAsCode: () => (
+                (variableDeclarationType + " ")
+                + (variableName ? variableName : "variableName")
+                + " = "
+                + (
+                    typeofVariable === "string" ?
+                        `"${variable}"`
+                    : !variable ?
+                        variable
+                    :
+                        variable.toString()
+                )
+                + ";"
+            )
         })
     )
 
@@ -223,12 +240,39 @@ function JSVariablePrimitivesTypedInput(
     // Below is the component display structure 
     return (
         <div className="js-input-typed-var">
+            {/* Variable declaration type */}
+            { displayVariableDeclarationTypes && (
+                <select value={variableDeclarationType} onChange={e => setVariableDeclarationType(e.target.value)} title={variableDeclarationType}>
+                    <option value="var">🔓</option>
+                    <option value="let">🔐</option>
+                    <option value="const">🔒</option>
+                </select>
+            )}
             {/* Key */}
-            { displayVariableName && (
-                isStringLink(variableName) ? (
-                    <div className="input-wrapper">
-                        <a className="link" href={variableName} alt={"Lien vers" + variableName} target="_blank" rel="noopener noreferrer">🔗</a>
-                        <input
+            <div className="input-wrapper">
+                { displayVariableName && (
+                    <>
+                        {isStringLink(variableName) ? (
+                            <>
+                                <a className="link" href={variableName} alt={"Lien vers" + variableName} target="_blank" rel="noopener noreferrer">🔗</a>
+                                <input
+                                    min={minKey}
+                                    max={maxKey}
+                                    type={keyType}
+                                    placeholder="key"
+                                    value={variableName}
+                                    onChange={(e) => setVariableName(e.target.value)}
+                                    onBlur={
+                                        e => {
+                                            onVariableNameBlur(varName, variableName)
+                                        }
+                                    }
+                                    disabled={readonly}
+                                    autoFocus={true}
+                                />
+                            </>
+                        ) : (
+                            <input
                             min={minKey}
                             max={maxKey}
                             type={keyType}
@@ -240,34 +284,45 @@ function JSVariablePrimitivesTypedInput(
                                     onVariableNameBlur(varName, variableName)
                                 }
                             }
-                            disabled={readonly}
                             autoFocus={true}
-                        />
-                    </div>
-                ) : (
-                    <input
-                        min={minKey}
-                        max={maxKey}
-                        type={keyType}
-                        placeholder="key"
-                        value={variableName}
-                        onChange={(e) => setVariableName(e.target.value)}
-                        onBlur={
-                            e => {
-                                onVariableNameBlur(varName, variableName)
-                            }
-                        }
-                        autoFocus={true}
-                        disabled={readonly}
-                    />
-                )
-            )}
+                            disabled={readonly}
+                            />
+                        )} =
+                    </>
+                )}
+            </div>
 
             {/* Value */}
-            { !isEmptyType && (
-                isStringLink(variable) ? (
-                    <div className="input-wrapper">
-                        <a className="link" href={variable} alt={"Lien vers" + variable} target="_blank" rel="noopener noreferrer">🔗</a>
+            <div className="input-wrapper">
+                { !isEmptyType && (
+                    isStringLink(variable) ? (
+                        <>
+                            <a className="link" href={variable} alt={"Lien vers" + variable} target="_blank" rel="noopener noreferrer">🔗</a>
+                            <input 
+                                value={variable}
+                                checked={type === "boolean" && variable}
+                                type={
+                                    type === "boolean" ?
+                                        "checkbox"
+                                    : type === "string" ?
+                                        "text"
+                                    :
+                                        "number"
+                                }
+                                min={type == "number" ? minValue : undefined}
+                                max={type == "number" ? maxValue : undefined}
+                                placeholder="value"
+                                onChange={changeVariableFromInput}
+                                onBlur={
+                                    e => {
+                                        onVariableBlur(varName, variable); 
+                                    }
+                                }
+                                autoFocus={true}
+                                disabled={readonly}
+                            />
+                        </>
+                    ) : (
                         <input 
                             value={variable}
                             checked={type === "boolean" && variable}
@@ -291,36 +346,12 @@ function JSVariablePrimitivesTypedInput(
                             autoFocus={true}
                             disabled={readonly}
                         />
-                    </div>
-                ) : (
-                    <input 
-                        value={variable}
-                        checked={type === "boolean" && variable}
-                        type={
-                            type === "boolean" ?
-                                "checkbox"
-                            : type === "string" ?
-                                "text"
-                            :
-                                "number"
-                        }
-                        min={type == "number" ? minValue : undefined}
-                        max={type == "number" ? maxValue : undefined}
-                        placeholder="value"
-                        onChange={changeVariableFromInput}
-                        onBlur={
-                            e => {
-                                onVariableBlur(varName, variable); 
-                            }
-                        }
-                        autoFocus={true}
-                        disabled={readonly}
-                    />
-                )
-            )}
-            { (!isEmptyType && (type === "boolean" && variable)) && (
-                <label className="check-mark">✓</label>
-            )}
+                    )
+                )}
+                { (!isEmptyType && (type === "boolean" && variable)) && (
+                    <label className="check-mark">✓</label>
+                )}
+            </div>
             {(allowTypeChange && !readonly) && (
                 <>
                     {typeInput === "button" && (

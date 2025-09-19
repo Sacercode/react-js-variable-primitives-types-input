@@ -5,6 +5,7 @@ function Configurator() {
   const [variable, setVariable] = useState("test");
   const [variableName, setVariableName] = useState();
   const [displayVariableName, setDisplayVariableName] = useState(false);
+  const [displayVariableDeclarationTypes, setDisplayVariableDeclarationTypes] = useState(false);
   const [onCreate, setOnCreate] = useState(false);
   const [inputType, setInputType] = useState("select");
   const [stateName, setStateName] = useState("state");
@@ -15,7 +16,7 @@ function Configurator() {
   const setterName = "set" + (stateName[0] && stateName[0].toUpperCase()) + stateName.slice(1);
   const [, forceUpdate] = useReducer(x => x + 1, 0);
   const componentRef = useRef(null);
-  const code = "<JSVariablePrimitivesTypedInput\n" + (displayVariableName ? "\tdisplayVariableName={true}\n" : "") + (variableName ? "\tvarName=\"" + variableName + "\"\n" : "") + (externalVariable ? "\tvalue={" + stateName + "}\n" : "") + (bidirectionnalBind ? "\tsetValue={" + setterName + "}\n" : "") + (keepType ? "\tkeepType={true}\n" : "") + (!keepType ? "\ttypeInput=" + inputType + "\n" : "") + (onCreate ? `\tonCreate= {
+  const code = "<JSVariablePrimitivesTypedInput\n" + (displayVariableName ? "\tdisplayVariableName={true}\n" : "") + (displayVariableDeclarationTypes ? "\tdisplayVariableDeclarationTypes={true}\n" : "") + (variableName ? "\tvarName=\"" + variableName + "\"\n" : "") + (externalVariable ? "\tvalue={" + stateName + "}\n" : "") + (bidirectionnalBind ? "\tsetValue={" + setterName + "}\n" : "") + (keepType ? "\tkeepType={true}\n" : "") + (!keepType ? "\ttypeInput=" + inputType + "\n" : "") + (onCreate ? `\tonCreate= {
         (variable, value) => {
             console.log("variable : ", variable);
             console.log("value : ", value);
@@ -37,6 +38,10 @@ function Configurator() {
     type: "checkbox",
     checked: bidirectionnalBind,
     onChange: e => setBidirectionnalBind(e.target.checked)
+  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Show variable declaration types"), /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: displayVariableDeclarationTypes,
+    onChange: e => setDisplayVariableDeclarationTypes(e.target.checked)
   })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Display variable name"), /*#__PURE__*/React.createElement("input", {
     type: "checkbox",
     checked: displayVariableName,
@@ -66,9 +71,7 @@ function Configurator() {
   }, typeof variable === "string" ? variable : typeof variable === "object" ? "" + JSON.stringify(variable) : "" + variable), typeof variable === "string" && `"`, ");")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h3", null, "Component"), /*#__PURE__*/React.createElement("textarea", {
     value: code,
     readOnly: true
-  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "The component"), /*#__PURE__*/React.createElement(JSVariablePrimitivesTypedInput
-  // initialVariable={}
-  , {
+  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "The component"), /*#__PURE__*/React.createElement(JSVariablePrimitivesTypedInput, {
     onCreate: onCreate ? (variable, value) => {
       console.log("variable : ", variable);
       console.log("value : ", value);
@@ -76,6 +79,7 @@ function Configurator() {
     varName: variableName,
     onVariableNameBlur: (old, newValue) => setVariableName(newValue),
     displayVariableName: displayVariableName,
+    displayVariableDeclarationTypes: displayVariableDeclarationTypes,
     value: externalVariable && variable,
     onVariableBlur: (old, newValue) => setVariable(newValue),
     readonly: readonly,
@@ -84,6 +88,6 @@ function Configurator() {
     ref: componentRef
   })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "API"), /*#__PURE__*/React.createElement("p", null, "You can read the component value, type, and the value code using ref on the component"), /*#__PURE__*/React.createElement("p", null, "If you didn't check bidirectionnal bind, info may be outdaded, if so click the Refresh button."), /*#__PURE__*/React.createElement("button", {
     onClick: forceUpdate
-  }, "Refresh")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.value() : "), componentRef.current && componentRef.current.value() + ""), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.type() : "), componentRef.current && componentRef.current.type() + ""), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.valueCode() : "), componentRef.current && componentRef.current.valueCode() + ""));
+  }, "Refresh")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.value() : "), componentRef.current && componentRef.current.value() + ""), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.type() : "), componentRef.current && componentRef.current.type() + ""), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.valueCode() : "), componentRef.current && componentRef.current.valueCode() + ""), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.getVariableAsCode() : "), componentRef.current && componentRef.current.getVariableAsCode() + ""));
 }
 export default Configurator;

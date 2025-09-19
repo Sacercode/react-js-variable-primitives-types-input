@@ -36,6 +36,7 @@ function JSVariablePrimitivesTypedInput(
   // ["select", "button"]
   allowTypeChange = false,
   readonly = false,
+  displayVariableDeclarationTypes = false,
   keyType,
   minKey,
   maxKey,
@@ -69,6 +70,7 @@ function JSVariablePrimitivesTypedInput(
   const [variableName, setLocalVariableName] = useState(varName);
   const [variable, setLocalVariable] = useState(value);
   const [type, setType] = useState(typeof value);
+  const [variableDeclarationType, setVariableDeclarationType] = useState("let");
 
   // If no value and setValue given, then it works standalone
   const setVariableName = setVarName || setLocalVariableName;
@@ -103,7 +105,6 @@ function JSVariablePrimitivesTypedInput(
     } else if (typeof variable == "string" && isJSONObjectOrArray(variable)) {
       setType("object");
     } else {
-      console.log("HERE");
       setType(Array.isArray(variable) ? "array" : typeof variable);
     }
   }, [variable, setType]);
@@ -121,7 +122,8 @@ function JSVariablePrimitivesTypedInput(
   useImperativeHandle(ref, () => ({
     value: () => variable,
     type: () => type,
-    valueCode: () => typeofVariable === "string" ? `"${variable}"` : !variable ? variable : variable.toString()
+    valueCode: () => typeofVariable === "string" ? `"${variable}"` : !variable ? variable : variable.toString(),
+    getVariableAsCode: () => variableDeclarationType + " " + (variableName ? variableName : "variableName") + " = " + (typeofVariable === "string" ? `"${variable}"` : !variable ? variable : variable.toString()) + ";"
   }));
 
   // Manage the variable change depending on user inputs
@@ -165,9 +167,19 @@ function JSVariablePrimitivesTypedInput(
   // Below is the component display structure 
   return /*#__PURE__*/React.createElement("div", {
     className: "js-input-typed-var"
-  }, displayVariableName && (isStringLink(variableName) ? /*#__PURE__*/React.createElement("div", {
+  }, displayVariableDeclarationTypes && /*#__PURE__*/React.createElement("select", {
+    value: variableDeclarationType,
+    onChange: e => setVariableDeclarationType(e.target.value),
+    title: variableDeclarationType
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "var"
+  }, "\uD83D\uDD13"), /*#__PURE__*/React.createElement("option", {
+    value: "let"
+  }, "\uD83D\uDD10"), /*#__PURE__*/React.createElement("option", {
+    value: "const"
+  }, "\uD83D\uDD12")), /*#__PURE__*/React.createElement("div", {
     className: "input-wrapper"
-  }, /*#__PURE__*/React.createElement("a", {
+  }, displayVariableName && /*#__PURE__*/React.createElement(React.Fragment, null, isStringLink(variableName) ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("a", {
     className: "link",
     href: variableName,
     alt: "Lien vers" + variableName,
@@ -197,9 +209,9 @@ function JSVariablePrimitivesTypedInput(
     },
     autoFocus: true,
     disabled: readonly
-  })), !isEmptyType && (isStringLink(variable) ? /*#__PURE__*/React.createElement("div", {
+  }), " =")), /*#__PURE__*/React.createElement("div", {
     className: "input-wrapper"
-  }, /*#__PURE__*/React.createElement("a", {
+  }, !isEmptyType && (isStringLink(variable) ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("a", {
     className: "link",
     href: variable,
     alt: "Lien vers" + variable,
@@ -233,7 +245,7 @@ function JSVariablePrimitivesTypedInput(
     disabled: readonly
   })), !isEmptyType && type === "boolean" && variable && /*#__PURE__*/React.createElement("label", {
     className: "check-mark"
-  }, "\u2713"), allowTypeChange && !readonly && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
+  }, "\u2713")), allowTypeChange && !readonly && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
     className: "allowTypeChange",
     onClick: setNextType
   }, type), typeInput === "select" && /*#__PURE__*/React.createElement("select", {
