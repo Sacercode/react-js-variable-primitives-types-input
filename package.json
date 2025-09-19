@@ -1,5 +1,5 @@
 {
-  "name": "@sacercode/js-variable-primitives-typed-input",
+  "name": "@sacercode/react-js-variable-primitives-typed-input",
   "version": "0.1.0",
   "source": "src/index.js",
   "main": "dist/index.js",
@@ -8,7 +8,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sacercode/js-variable-primitives-typed-input.git"
+    "url": "git+https://github.com/sacercode/react-js-variable-primitives-typed-input.git"
   },
   "keywords": [
     "react",
@@ -18,7 +18,7 @@
     "low-code"
   ],
   "bugs": {
-    "url": "https://github.com/Sacercode/react-use-path/issues"
+    "url": "https://github.com/Sacercode/react-js-variable-primitives/issues"
   },
   "dependencies": {
     "@testing-library/jest-dom": "^6.8.0",
