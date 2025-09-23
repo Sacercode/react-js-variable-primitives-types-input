@@ -1,5 +1,8 @@
 # JS Variable Primitives Typed Input
 
+[![Coverage Status](./coverage/badges.svg)](./coverage/index.html)
+[![Tests](https://img.shields.io/badge/tests-78%20passed-brightgreen.svg)](./coverage/index.html)
+
 A react component based that shows an bunch of input to represent a javascript variable and it's primitives types.
 
 ## 🏗️ Installation
@@ -45,5 +48,37 @@ const MyComponent = () => {
             allowTypeChange={true}
         />
     )
+}
+```
+
+### API
+
+The `js-variable-primitives-types-input` allows using ref to access some methods and therefore, related data :
+
+- `value()` : Returns the current value of the variable
+- `type()` : Returns the current type of the variable
+- `valueCode()` : Returns the variable value as code
+- `getVariableAsCode()` : Returns the variable as code
+
+Example : 
+```jsx
+import React, { useRef } from 'react';
+const MyComponent = () => {
+    const varRef = useRef(null);
+
+    useEffect(
+        () => {
+            if(varRef.current) {
+                console.log("value : %o", varRef.current.value());
+                console.log("type : %o", varRef.current.type());
+                console.log("valueCode : %o", varRef.current.valueCode());
+                console.log("getVariableAsCode : %o", varRef.current.getVariableAsCode());
+            }
+        }, []
+    );
+
+    return (
+        <JSVariablePrimitivesTypedInput ref="varRef"/>
+    );
 }
 ```

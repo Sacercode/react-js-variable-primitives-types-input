@@ -220,25 +220,33 @@ function Configurator() {
                 <button onClick={forceUpdate}>Refresh</button>
             </section>
 
-            <section>
+            <span className="api-and-result">
                 <label>componentRef.current.value() : </label>
-                {componentRef.current && componentRef.current.value() + ""}
-            </section>
+                <pre>
+                    {componentRef.current && componentRef.current.value() + ""}
+                </pre>
+            </span>
 
-            <section>
+            <span className="api-and-result">
                 <label>componentRef.current.type() : </label>
-                {componentRef.current && componentRef.current.type() + ""}
-            </section>
+                <pre>
+                    {componentRef.current && componentRef.current.type() + ""}
+                </pre>
+            </span>
 
-            <section>
+            <span className="api-and-result">
                 <label>componentRef.current.valueCode() : </label>
-                {componentRef.current && componentRef.current.valueCode() + ""}
-            </section>
+                <pre>
+                    {componentRef.current && componentRef.current.valueCode() + ""}
+                </pre>
+            </span>
 
-            <section>
+            <span className="api-and-result">
                 <label>componentRef.current.getVariableAsCode() : </label>
-                {componentRef.current && componentRef.current.getVariableAsCode() + ""}
-            </section>
+                <pre>
+                    {componentRef.current && componentRef.current.getVariableAsCode() + ""}
+                </pre>
+            </span>
         </main>
     );
 }
