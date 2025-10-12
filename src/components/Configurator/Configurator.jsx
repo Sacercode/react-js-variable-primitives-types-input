@@ -175,6 +175,7 @@ function Configurator() {
                     </code>
                 </section>
             )}
+            
             <section>
                 <h3>Component</h3>
                 <textarea
