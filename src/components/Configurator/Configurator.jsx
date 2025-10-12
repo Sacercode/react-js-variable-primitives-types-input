@@ -110,7 +110,7 @@ function Configurator() {
 
             {displayVariableName && (
                 <section>
-                    <label>Variable name </label>
+                    <label>Variable name</label>
                     <input type="text" value={variableName} onChange={e => setVariableName(e.target.value)}/>
                 </section>
             )}
