@@ -39,7 +39,8 @@
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage && coverage-badges --source coverage/coverage-summary.json --output coverage/badges.svg",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "publish": "npm publish --access public"
   },
   "eslintConfig": {
     "extends": [
