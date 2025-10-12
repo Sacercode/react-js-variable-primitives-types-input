@@ -55,7 +55,7 @@ function JSVariablePrimitivesTypedInput(
     // Note : 
     // - It won't display arrays or objects, this task will be [ObjectManager]()'s responsability.
     // - It only handles creation of empty arrays []
-    // - And empty objects, therefore : null ;)
+    // - And empty objects, therefore : `null` ;)
 ) {
     // ## Data
     // ### Javascript types
