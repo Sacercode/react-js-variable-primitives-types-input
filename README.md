@@ -7,7 +7,7 @@ A react component based that shows an bunch of input to represent a javascript v
 
 ## 🏗️ Installation
 ```
-yarn add @sacercode/js-variable-primitives-types-input
+yarn add @sacercode/react-js-variable-primitives-types-input
 
 ```
 
@@ -21,7 +21,7 @@ npm install git+https://github.com/Sacercode/js-variable-primitives-types-input
 ## ⚙️ Usage and config
 ```jsx
 import React, { useState } from 'react';
-import { usePath } from '@sacercode/react-use-path'
+import JSVariablePrimitivesTypedInput from '@sacercode/react-js-variable-primitives-types-input'
 
 const MyComponent = () => {
     const [variable, setVariable] = useState();
@@ -44,7 +44,7 @@ const MyComponent = () => {
             onVariableBlur={(old, newValue) => setVariable(newValue)}
             readonly={false}
             
-            typeInput={inputType}
+            typeInput={"select"}
             allowTypeChange={true}
         />
     )

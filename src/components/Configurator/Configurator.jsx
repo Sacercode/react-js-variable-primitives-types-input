@@ -127,7 +127,7 @@ function Configurator() {
                     }
                 />
             </section>
-            s
+            
             <section>
                 <label>Readonly mode</label>
                 <input type="checkbox" checked={readonly} onChange={e => setReadonly(e.target.checked)}/>
