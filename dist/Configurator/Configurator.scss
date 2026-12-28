@@ -13,3 +13,10 @@ section {
     border-bottom: 1px dotted black;
     min-width: 5px;
 }
+
+.api-and-result {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}

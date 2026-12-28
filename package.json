@@ -1,6 +1,6 @@
 {
   "name": "@sacercode/react-js-variable-primitives-typed-input",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "source": "src/index.js",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -20,17 +20,8 @@
   "bugs": {
     "url": "https://github.com/Sacercode/react-js-variable-primitives/issues"
   },
-  "dependencies": {
-    "@testing-library/jest-dom": "^6.8.0",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^14.6.1",
-    "@vitest/coverage-v8": "^3.2.4",
-    "coverage-badges-cli": "^2.2.0",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "sass": "^1.92.1",
-    "vitest": "^3.2.4",
-    "web-vitals": "^5.1.0"
+  "peerDependencies": {
+    "react": ">=18.0.0"
   },
   "scripts": {
     "start": "vite",
@@ -40,7 +31,7 @@
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage && coverage-badges --source coverage/coverage-summary.json --output coverage/badges.svg",
     "test:run": "vitest run",
-    "publish": "npm publish --access public"
+    "release": "npm publish --access public"
   },
   "eslintConfig": {
     "extends": [
@@ -65,8 +56,23 @@
     "@babel/core": "^7.28.4",
     "@babel/preset-react": "^7.27.1",
     "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
     "@vitejs/plugin-react": "^5.0.2",
+    "@vitest/coverage-v8": "^3.2.4",
+    "coverage-badges-cli": "^2.2.0",
     "jsdom": "^27.0.0",
-    "vite": "^7.1.5"
-  }
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sass": "^1.92.1",
+    "vite": "^7.1.5",
+    "vitest": "^3.2.4",
+    "web-vitals": "^5.1.0"
+  },
+  "files": [
+    "dist",
+    "!dist/Configurator",
+    "!dist/**/*.test.js"
+  ]
 }

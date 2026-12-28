@@ -46,7 +46,7 @@ function Configurator() {
     type: "checkbox",
     checked: displayVariableName,
     onChange: e => setDisplayVariableName(e.target.checked)
-  })), displayVariableName && /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Variable name "), /*#__PURE__*/React.createElement("input", {
+  })), displayVariableName && /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "Variable name"), /*#__PURE__*/React.createElement("input", {
     type: "text",
     value: variableName,
     onChange: e => setVariableName(e.target.value)
@@ -88,6 +88,14 @@ function Configurator() {
     ref: componentRef
   })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("h2", null, "API"), /*#__PURE__*/React.createElement("p", null, "You can read the component value, type, and the value code using ref on the component"), /*#__PURE__*/React.createElement("p", null, "If you didn't check bidirectionnal bind, info may be outdaded, if so click the Refresh button."), /*#__PURE__*/React.createElement("button", {
     onClick: forceUpdate
-  }, "Refresh")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.value() : "), componentRef.current && componentRef.current.value() + ""), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.type() : "), componentRef.current && componentRef.current.type() + ""), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.valueCode() : "), componentRef.current && componentRef.current.valueCode() + ""), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement("label", null, "componentRef.current.getVariableAsCode() : "), componentRef.current && componentRef.current.getVariableAsCode() + ""));
+  }, "Refresh")), /*#__PURE__*/React.createElement("span", {
+    className: "api-and-result"
+  }, /*#__PURE__*/React.createElement("label", null, "componentRef.current.value() : "), /*#__PURE__*/React.createElement("pre", null, componentRef.current && componentRef.current.value() + "")), /*#__PURE__*/React.createElement("span", {
+    className: "api-and-result"
+  }, /*#__PURE__*/React.createElement("label", null, "componentRef.current.type() : "), /*#__PURE__*/React.createElement("pre", null, componentRef.current && componentRef.current.type() + "")), /*#__PURE__*/React.createElement("span", {
+    className: "api-and-result"
+  }, /*#__PURE__*/React.createElement("label", null, "componentRef.current.valueCode() : "), /*#__PURE__*/React.createElement("pre", null, componentRef.current && componentRef.current.valueCode() + "")), /*#__PURE__*/React.createElement("span", {
+    className: "api-and-result"
+  }, /*#__PURE__*/React.createElement("label", null, "componentRef.current.getVariableAsCode() : "), /*#__PURE__*/React.createElement("pre", null, componentRef.current && componentRef.current.getVariableAsCode() + "")));
 }
 export default Configurator;

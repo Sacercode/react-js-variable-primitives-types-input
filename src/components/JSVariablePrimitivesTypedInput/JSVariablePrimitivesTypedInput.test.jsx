@@ -975,6 +975,23 @@ describe(
       expect(input).toHaveAttribute('type', 'text');
     });
 
+    it.each(['2026-01-01', '404 Not Found', '42', '{"a": 1}'])('should keep displaying the string %s when the value changes', (value) => {
+      const { rerender } = render(<JSVariablePrimitivesTypedInput value="before" readonly />);
+      rerender(<JSVariablePrimitivesTypedInput value={value} readonly />);
+
+      const input = screen.getByDisplayValue(value);
+      expect(input).toHaveAttribute('type', 'text');
+      expect(input).toHaveAttribute('title', value);
+    });
+
+    it.each([null, undefined])('should display %s when readonly', (value) => {
+      const { rerender } = render(<JSVariablePrimitivesTypedInput value={value} readonly />);
+      expect(screen.getByText(String(value))).toBeInTheDocument();
+
+      rerender(<JSVariablePrimitivesTypedInput value={value} />);
+      expect(screen.queryByText(String(value), { selector: 'em' })).not.toBeInTheDocument();
+    });
+
     it('should handle invalid JSON string', () => {
       render(<JSVariablePrimitivesTypedInput value="{invalid json" />);
       

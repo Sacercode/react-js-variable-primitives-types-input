@@ -5,6 +5,7 @@ $height: 24px;
 
     display: flex;
     height: $height;
+    max-width: 100%;
     overflow: hidden;
 
     label.check-mark {
@@ -20,6 +21,11 @@ $height: 24px;
     input {
         margin: 0px;
         padding: 0px;
+
+        max-width: 100%;
+        // As wide as its value, where it is supported
+        field-sizing: content;
+        min-width: 2ch;
 
         transition: all 0.3s ease-in-out;
 
@@ -37,16 +43,21 @@ $height: 24px;
     .input-wrapper {
         position: relative;
         display: flex;
+        // Lets the long values shrink
+        min-width: 0;
+    }
+
+    .empty-value {
+        opacity: 0.6;
     }
 
     .link {
-        position: absolute;
-        top: 50%;
-        right: 0px;
-        transform: translateY(-50%);
+        // After its input, without covering the end of the value
+        order: 1;
+        align-self: center;
         text-decoration: none;
         font-size: 1.2em;
-        color: black;
+        color: inherit;
         &:hover {
             color: #5555ff;
         }

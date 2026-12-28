@@ -50,7 +50,7 @@ function JSVariablePrimitivesTypedInput(
 // Note : 
 // - It won't display arrays or objects, this task will be [ObjectManager]()'s responsability.
 // - It only handles creation of empty arrays []
-// - And empty objects, therefore : null ;)
+// - And empty objects, therefore : `null` ;)
 ) {
   // ## Data
   // ### Javascript types
@@ -100,14 +100,19 @@ function JSVariablePrimitivesTypedInput(
         return false;
       }
     }
-    if (typeof variable == "string" && !isNaN(parseFloat(variable))) {
+    // The given value has a known type: only what the user types is interpreted
+    if (Object.is(variable, value)) {
+      setType(Array.isArray(variable) ? "array" : typeof variable);
+    }
+    // Not `parseFloat`: "2026-01-01" would become a number, and be displayed as an empty one
+    else if (typeof variable == "string" && variable.trim() !== "" && !isNaN(Number(variable))) {
       setType("number");
     } else if (typeof variable == "string" && isJSONObjectOrArray(variable)) {
       setType("object");
     } else {
       setType(Array.isArray(variable) ? "array" : typeof variable);
     }
-  }, [variable, setType]);
+  }, [variable, value, setType]);
 
   // If external name or variable changes, we update it here
   useEffect(() => {
@@ -229,7 +234,8 @@ function JSVariablePrimitivesTypedInput(
       onVariableBlur(varName, variable);
     },
     autoFocus: true,
-    disabled: readonly
+    disabled: readonly,
+    title: readonly && type === "string" ? variable : undefined
   })) : /*#__PURE__*/React.createElement("input", {
     value: variable,
     checked: type === "boolean" && variable,
@@ -242,8 +248,11 @@ function JSVariablePrimitivesTypedInput(
       onVariableBlur(varName, variable);
     },
     autoFocus: true,
-    disabled: readonly
-  })), !isEmptyType && type === "boolean" && variable && /*#__PURE__*/React.createElement("label", {
+    disabled: readonly,
+    title: readonly && type === "string" ? variable : undefined
+  })), isEmptyType && readonly && (variable === null || variable === undefined) && /*#__PURE__*/React.createElement("em", {
+    className: "empty-value"
+  }, String(variable)), !isEmptyType && type === "boolean" && variable && /*#__PURE__*/React.createElement("label", {
     className: "check-mark"
   }, "\u2713")), allowTypeChange && !readonly && /*#__PURE__*/React.createElement(React.Fragment, null, typeInput === "button" && /*#__PURE__*/React.createElement("button", {
     className: "allowTypeChange",
