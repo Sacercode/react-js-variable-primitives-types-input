@@ -51,6 +51,13 @@ const MyComponent = () => {
 }
 ```
 
+### Type detection
+
+- An empty value takes the type of what the user types: `42` or `-1.5` becomes a number, `0612345678` and `2026-01-31` are texts.
+- A text stays a text, even if it looks like a number or a date: `0612345678` keeps its first zero. The same goes for a value whose type was set to `string` with the type input.
+- A number left empty or unfinished, like `-`, gets its previous value back.
+- Use the type input (`allowTypeChange`) to turn a text into another type.
+
 ### API
 
 The `js-variable-primitives-types-input` allows using ref to access some methods and therefore, related data :

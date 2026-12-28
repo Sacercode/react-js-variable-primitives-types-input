@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React, { createRef } from 'react';
 import JSVariablePrimitivesTypedInput from './JSVariablePrimitivesTypedInput';
@@ -769,6 +769,147 @@ describe(
       
       // Le composant devrait détecter que c'est un JSON object
       expect(screen.getByDisplayValue('{"test": "value"}')).toBeInTheDocument();
+    });
+  });
+
+  // Un texte connu reste un texte
+  describe('Known texts', () => {
+    async function retype(input, text) {
+      const user = userEvent.setup();
+      await user.clear(input);
+      await user.type(input, text);
+      await user.tab();
+    }
+
+    it.each(['0612345678', '2026-01-31', '42', '{"a":1}', '1e5'])('should keep a text while typing %s', async (text) => {
+      const onVariableBlur = vi.fn();
+      render(<JSVariablePrimitivesTypedInput varName="phone" value="06 12" onVariableBlur={onVariableBlur} />);
+
+      const input = screen.getByDisplayValue('06 12');
+      await retype(input, text.replace(/[{[]/g, '$&$&'));
+
+      expect(input).toHaveAttribute('type', 'text');
+      expect(onVariableBlur).toHaveBeenLastCalledWith('phone', text);
+    });
+
+    it('should keep a text emptied then filled again', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      function Parent() {
+        const [value, setValue] = React.useState('abc');
+        return <JSVariablePrimitivesTypedInput value={value} onVariableBlur={(_, newValue) => { setValue(newValue); onChange(newValue); }} />;
+      }
+      render(<Parent />);
+
+      const input = screen.getByDisplayValue('abc');
+      await user.clear(input);
+      await user.tab();
+      expect(onChange).toHaveBeenLastCalledWith('');
+      await user.type(input, '0612');
+      await user.tab();
+      expect(onChange).toHaveBeenLastCalledWith('0612');
+    });
+
+    it('should keep the text chosen with the select', async () => {
+      const user = userEvent.setup();
+      const ref = createRef();
+      render(<JSVariablePrimitivesTypedInput ref={ref} value={12} allowTypeChange={true} />);
+
+      await user.selectOptions(screen.getByDisplayValue('number'), 'string');
+      await user.type(screen.getByPlaceholderText('value'), '0612');
+
+      expect(ref.current.value()).toBe('0612');
+      expect(ref.current.type()).toBe('string');
+      expect(ref.current.valueCode()).toBe('"0612"');
+    });
+
+    it('should become a number when it is chosen with the select', async () => {
+      const user = userEvent.setup();
+      const ref = createRef();
+      render(<JSVariablePrimitivesTypedInput ref={ref} value="abc" allowTypeChange={true} />);
+
+      await user.selectOptions(screen.getByDisplayValue('string'), 'number');
+      await user.type(screen.getByPlaceholderText('value'), '42');
+
+      expect(ref.current.value()).toBe(42);
+      expect(ref.current.type()).toBe('number');
+    });
+
+    it('should still detect the type of a new value', async () => {
+      const user = userEvent.setup();
+      const ref = createRef();
+      render(<JSVariablePrimitivesTypedInput ref={ref} value="" />);
+
+      await user.type(screen.getByPlaceholderText('value'), '42');
+
+      expect(ref.current.type()).toBe('number');
+    });
+  });
+
+  // Les nombres sont enregistrés tels qu'ils sont tapés
+  describe('Typed numbers', () => {
+    async function typeIn(value, text) {
+      const user = userEvent.setup();
+      const onVariableBlur = vi.fn();
+      const ref = createRef();
+      render(<JSVariablePrimitivesTypedInput ref={ref} varName="n" value={value} onVariableBlur={onVariableBlur} />);
+      const input = screen.getByPlaceholderText('value');
+      await user.clear(input);
+      await user.type(input, text);
+      await user.tab();
+      return { ref, input, onVariableBlur };
+    }
+
+    it.each([['-3', -3], ['12.5', 12.5], ['1.05', 1.05], ['-0.5', -0.5], ['42', 42], ['0', 0]])('should read %s', async (text, expected) => {
+      for (const value of [66, '']) {
+        const { ref, onVariableBlur } = await typeIn(value, text);
+        expect(onVariableBlur).toHaveBeenLastCalledWith('n', expected);
+        expect(ref.current.value()).toBe(expected);
+        expect(ref.current.type()).toBe('number');
+        cleanup();
+      }
+    });
+
+    it.each(['0612345678', '2026-01-31', '1.2.3', '-', '12 rue', 'Infinity', '0x10'])('should read %s as a text in an empty value', async (text) => {
+      const { ref, onVariableBlur } = await typeIn('', text);
+      expect(onVariableBlur).toHaveBeenLastCalledWith('n', text);
+      expect(ref.current.type()).toBe('string');
+    });
+
+    it.each(['', '-'])('should give its value back to a number left as "%s"', async (text) => {
+      const user = userEvent.setup();
+      const onVariableBlur = vi.fn();
+      render(<JSVariablePrimitivesTypedInput value={66} onVariableBlur={onVariableBlur} />);
+      const input = screen.getByDisplayValue('66');
+      await user.clear(input);
+      if (text) await user.type(input, text);
+      await user.tab();
+      expect(onVariableBlur).not.toHaveBeenCalled();
+      expect(input).toHaveValue(66);
+    });
+
+    it('should not lose what is typed when the parent controls the value', async () => {
+      const user = userEvent.setup();
+      const values = [];
+      function Parent() {
+        const [value, setValue] = React.useState('');
+        values.push(value);
+        return <JSVariablePrimitivesTypedInput value={value} setValue={setValue} />;
+      }
+      render(<Parent />);
+      await user.type(screen.getByPlaceholderText('value'), '-12.05');
+      await user.tab();
+      expect(values.at(-1)).toBe(-12.05);
+      expect(screen.getByPlaceholderText('value')).toHaveDisplayValue('-12.05');
+    });
+
+    it('should create a number', async () => {
+      const user = userEvent.setup();
+      const onCreate = vi.fn();
+      render(<JSVariablePrimitivesTypedInput varName="stock" value="" onCreate={onCreate} />);
+      await user.type(screen.getByPlaceholderText('value'), '42');
+      await user.click(screen.getByText('➕'));
+      expect(onCreate).toHaveBeenCalledWith('stock', 42);
     });
   });
 

@@ -1,5 +1,14 @@
-import React, { useEffect, useImperativeHandle, useState, forwardRef, useMemo } from "react";
+import React, { useEffect, useImperativeHandle, useState, forwardRef, useMemo, useRef } from "react";
 import "./JSVariablePrimitivesTypedInput.scss";
+
+/** The number written in a text, or `null`. "0612" is not one: it would lose its first zero. */
+function parseNumber(text) {
+    const usesComma = (1.5).toLocaleString().includes(",");
+    const normalized = usesComma ? text.trim().replace(",", ".") : text.trim();
+    return /^-?(0|[1-9]\d*)(\.\d+)?(e[+-]?\d+)?$/i.test(normalized) ? Number(normalized) : null;
+}
+
+const isNaNValue = (value) => typeof value === "number" && Number.isNaN(value);
 
 // # JavaScript variable primitives typed input
 // Main JavaScript variables types manager.
@@ -76,26 +85,34 @@ function JSVariablePrimitivesTypedInput(
     const [variable, setLocalVariable] = useState(value);
     const [type, setType] = useState(typeof value);
 
+    // The type of a value given by the parent, or chosen by the user, does not change: "0612" must not become 612 while it is typed.
+    // It is `null` for a value which is still empty: it takes the type of what the user types.
+    const getKnownType = (value) => (value === "" || value === undefined ? null : typeof value);
+    const knownType = useRef(getKnownType(value));
+
+    // What is being typed, as it is: "-" or "12." are not numbers yet, but must stay in the input
+    const [draft, setDraft] = useState(null);
+    // What the draft means
+    const typedValue = useRef(undefined);
+    // Comes back when the input is left with an unfinished number
+    const committedValue = useRef(value);
+
     const [variableDeclarationType, setVariableDeclarationType] = useState("let");
     
     // If no value and setValue given, then it works standalone
     const setVariableName = setVarName || setLocalVariableName;
-    const setVariable = setValue || setLocalVariable;
+    function setVariable(newValue) {
+        setLocalVariable(newValue);
+        setValue?.(newValue);
+    }
     displayVariableName = displayVariableName !== undefined ? displayVariableName : variableName;
 
     
     // ## Conditions and checks 
-    const isBoolean = typeof variable === "boolean";
-    const isNumber = !isBoolean && !isNaN(Number(variable)) && variable !== "";
-    const typeofVariable = (
-        isNumber ?
-            "number"
-        : isBoolean ?
-            "boolean"
-        : 
-            typeof variable
-            //"string"
-    );
+    const typeofVariable = typeof variable;
+    // The input keeps its type while the user types in an empty value: changing it would lose what is typed
+    const inputType = type === "boolean" ? "checkbox" : type === "number" && knownType.current !== null ? "number" : "text";
+    const displayedValue = draft ?? (isNaNValue(variable) ? "" : variable);
 
     const isEmptyType = useMemo(
         () => emptyTypes.includes(type),
@@ -124,15 +141,8 @@ function JSVariablePrimitivesTypedInput(
                     return false;
                 }
             }
-            // The given value has a known type: only what the user types is interpreted
-            if (Object.is(variable, value)) {
-                setType(Array.isArray(variable) ? "array" : typeof variable);
-            }
-            // Not `parseFloat`: "2026-01-01" would become a number, and be displayed as an empty one
-            else if (typeof variable == "string" && variable.trim() !== "" && !isNaN(Number(variable))) {
-                setType("number");
-            }
-            else if (typeof variable == "string" && isJSONObjectOrArray(variable)) {
+            // Only what the user types in an empty value is interpreted
+            if (knownType.current === null && typeof variable === "string" && isJSONObjectOrArray(variable)) {
                 setType("object");
             }
             else {
@@ -150,6 +160,12 @@ function JSVariablePrimitivesTypedInput(
 
     useEffect(
         () => {
+            committedValue.current = value;
+            // The parent only gives back what is being typed
+            if (draft !== null && Object.is(value, typedValue.current)) return;
+            // An emptied text is still a text
+            if (value !== "") knownType.current = getKnownType(value);
+            setDraft(null);
             setVariable(value);
             setType(Array.isArray(value) ? "array" : typeof value);
         }, [value]
@@ -189,27 +205,43 @@ function JSVariablePrimitivesTypedInput(
 
     // Manage the variable change depending on user inputs
     function changeVariableFromInput(e) {
-        const isBoolean = type === "boolean";
-        const newValue = (
-            isBoolean ?
-                e.target.checked
-            : 
-                type === "number" ?
-                    parseFloat(e.target.value)
-                :
-                    e.target.value
-        );
-
-        if (isBoolean) {
+        if (type === "boolean") {
             onVariableBlur(varName, e.target.checked);
+            setVariable(e.target.checked);
+            return;
         }
-        
+
+        const text = e.target.value;
+        // An unfinished number is `NaN`
+        const newValue = (
+            knownType.current === null ?
+                parseNumber(text) ?? text
+            : type === "number" ?
+                parseFloat(text)
+            :
+                text
+        );
+        typedValue.current = newValue;
+        setDraft(text);
         setVariable(newValue);
+    }
+
+    // The value is given to the parent when the user leaves the input
+    function commitVariable() {
+        setDraft(null);
+        if (isNaNValue(variable)) {
+            setVariable(committedValue.current);
+            return;
+        }
+        committedValue.current = variable;
+        onVariableBlur(varName, variable);
     }
 
     // Set variable to a default value when user decides
     // to change the type from the dedicated input
     function handleNewType(newType) {
+        knownType.current = newType;
+        setDraft(null);
         const mapping = {
             "boolean": !!variable,
             "string": "",
@@ -219,6 +251,7 @@ function JSVariablePrimitivesTypedInput(
             "array": []
         }
         
+        committedValue.current = mapping[newType];
         setVariable(mapping[newType]);
         onVariableBlur(varName, mapping[newType])
         setType(newType);
@@ -299,61 +332,26 @@ function JSVariablePrimitivesTypedInput(
 
             {/* Value */}
             <div className="input-wrapper">
-                { !isEmptyType && (
-                    isStringLink(variable) ? (
-                        <>
+                {!isEmptyType && (
+                    <>
+                        {isStringLink(variable) && (
                             <a className="link" href={variable} alt={"Lien vers" + variable} target="_blank" rel="noopener noreferrer">🔗</a>
-                            <input 
-                                value={variable}
-                                checked={type === "boolean" && variable}
-                                type={
-                                    type === "boolean" ?
-                                        "checkbox"
-                                    : type === "string" ?
-                                        "text"
-                                    :
-                                        "number"
-                                }
-                                min={type == "number" ? minValue : undefined}
-                                max={type == "number" ? maxValue : undefined}
-                                placeholder="value"
-                                onChange={changeVariableFromInput}
-                                onBlur={
-                                    e => {
-                                        onVariableBlur(varName, variable); 
-                                    }
-                                }
-                                autoFocus={true}
-                                disabled={readonly}
-                                title={readonly && type === "string" ? variable : undefined}
-                            />
-                        </>
-                    ) : (
+                        )}
                         <input 
-                            value={variable}
+                            value={displayedValue}
                             checked={type === "boolean" && variable}
-                            type={
-                                type === "boolean" ?
-                                    "checkbox"
-                                : type === "string" ?
-                                    "text"
-                                :
-                                    "number"
-                            }
-                            min={type == "number" ? minValue : undefined}
-                            max={type == "number" ? maxValue : undefined}
+                            type={inputType}
+                            min={inputType === "number" ? minValue : undefined}
+                            max={inputType === "number" ? maxValue : undefined}
+                            step={inputType === "number" ? "any" : undefined}
                             placeholder="value"
                             onChange={changeVariableFromInput}
-                            onBlur={
-                                e => {
-                                    onVariableBlur(varName, variable); 
-                                }
-                            }
+                            onBlur={commitVariable}
                             autoFocus={true}
                             disabled={readonly}
                             title={readonly && type === "string" ? variable : undefined}
                         />
-                    )
+                    </>
                 )}
                 { (isEmptyType && readonly && (variable === null || variable === undefined)) && (
                     <em className="empty-value">{String(variable)}</em>
